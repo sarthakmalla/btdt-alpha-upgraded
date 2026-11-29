@@ -287,7 +287,7 @@
             -webkit-mask-image: linear-gradient(270deg, rgba(0,0,0,0) 0%, #000 18%, #000 82%, rgba(0,0,0,0) 100%);
             mask-image: linear-gradient(270deg, rgba(0,0,0,0) 0%, #000 18%, #000 82%, rgba(0,0,0,0) 100%);
         }
-        .marquee-track { display: flex; width: max-content; gap: 20px; will-change: transform; animation: tickerLoop 78s linear infinite; }
+        .marquee-track { display: flex; width: max-content; gap: 20px; will-change: transform; transform: translateZ(0); backface-visibility: hidden; animation: tickerLoop 115s linear infinite; }
         .marquee-track:hover { animation-play-state: paused; }
         @keyframes tickerLoop { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 
@@ -508,21 +508,18 @@
 
                     <h1 id="heroH1" class="crimzon-h1 text-center"></h1>
 
-                    <p data-i18n="hero.sub" class="crimzon-body text-center max-w-[540px]" style="animation: heroContentReveal 1.5s var(--ease-crimzon) 0.55s both; will-change: transform, opacity;">Never land alone in a new country. Get honest written answers from verified seniors who share your home country, language, and target university.</p>
+                    <p data-i18n="hero.sub" class="crimzon-body text-center max-w-[540px]" style="animation: heroContentReveal 1.5s var(--ease-crimzon) 0.55s both; will-change: transform, opacity;">Get honest 1-on-1 answers on housing, paperwork, and campus life from verified seniors who speak your language.</p>
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-[16px]" style="animation: heroContentReveal 1.35s var(--ease-crimzon) 0.78s both; will-change: transform, opacity;">
                     <button onclick="goToSection('find-match')" class="btn-fill">
-                        <span data-i18n="hero.btnMatch">Find Your Match</span>
+                        <span data-i18n="hero.btnMatch">Find Your Campus Buddy</span>
                         <svg class="arrow-svg w-[14px] h-[14px]" viewBox="0 0 13.5 13.5" fill="none">
                             <path d="M 6.253 1.331 C 6.527 1.056 6.972 1.056 7.247 1.331 L 12.169 6.253 C 12.443 6.527 12.443 6.973 12.169 7.247 L 7.247 12.169 C 6.972 12.444 6.527 12.444 6.253 12.169 C 5.978 11.894 5.978 11.449 6.253 11.175 L 9.974 7.453 L 1.828 7.453 C 1.44 7.453 1.125 7.138 1.125 6.75 C 1.125 6.362 1.44 6.047 1.828 6.047 L 9.974 6.047 L 6.253 2.325 C 5.978 2.051 5.978 1.605 6.253 1.331 Z" fill="#151515"/>
                         </svg>
                     </button>
                     <button onclick="openAppDemo('os_home')" class="btn-hollow border border-white/25 px-5 py-3">
                         <span data-i18n="hero.btnDemo">Interactive App Demo</span>
-                    </button>
-                    <button onclick="openModal('checklistModal')" class="btn-hollow">
-                        <span data-i18n="hero.btnChecklist">Free Arrival Checklist</span>
                     </button>
                 </div>
 
@@ -561,7 +558,7 @@
             <div class="crimzon-container flex flex-col md:flex-row items-center justify-between gap-10 md:gap-[20px]">
                 <div class="md:flex-1 reveal">
                     <p class="text-[18px] leading-[24px] tracking-[-0.02em] text-white/85 max-w-[380px]">
-                        Fixed €20–€120 sessions instead of €2,000+ middleman retainers — verified answers before you fly.
+                        Fixed €15–€100 sessions instead of €2,000+ middleman retainers — verified answers before you fly.
                     </p>
                 </div>
                 <div class="w-full md:flex-1 grid grid-cols-2 sm:grid-cols-3 gap-x-[24px] md:gap-x-[40px] gap-y-6">
@@ -634,150 +631,56 @@
                     </div>
                 </div>
 
-                <!-- ONLY 3 Focused Tabs (Redundant Countryman Match tab removed) -->
-                <div class="px-4 md:px-[60px] py-[14px] flex items-center justify-between gap-6 overflow-x-auto no-scrollbar">
-                    <button onclick="switchShowcaseTab(0)" id="stab-0" class="text-[15px] md:text-[16px] tracking-[-0.02em] text-crimzon transition-colors whitespace-nowrap">Pre-Arrival Paperwork</button>
-                    <button onclick="switchShowcaseTab(1)" id="stab-1" class="text-[15px] md:text-[16px] tracking-[-0.02em] text-white/80 hover:text-white transition-colors whitespace-nowrap">Arrival Kit &amp; Perks</button>
-                    <button onclick="switchShowcaseTab(2)" id="stab-2" class="text-[15px] md:text-[16px] tracking-[-0.02em] text-white/80 hover:text-white transition-colors whitespace-nowrap">Aura &amp; Pass Ledger</button>
-                </div>
-
-                <!-- Full-Width 1200px Showcase Canvas (Fits One Screen cleanly) -->
-                <div class="relative w-full min-h-[390px] lg:min-h-[415px] border-y border-white/20 overflow-hidden bg-[#060202] flex items-center justify-center p-4 md:p-6">
-                    <div class="absolute inset-0 pointer-events-none">
-                        <img id="showcaseBgImg" src="./media/hero-bg.webp" alt="Crimzon atmospheric canvas" class="w-full h-full object-cover object-center opacity-85 transition-opacity duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-b from-[#050101]/35 via-transparent to-[#050101]/70"></div>
+                <!-- Focused 3-Step Visual Journey (De-cluttered for Desktop & Laptop) -->
+                <div class="relative w-full border-y border-white/20 overflow-hidden bg-gradient-to-b from-[#0b0404] via-[#060202] to-[#0b0404] py-10 md:py-14 px-4 md:px-[60px]">
+                    <div class="absolute inset-0 pointer-events-none opacity-45" aria-hidden="true">
+                        <div class="w-full h-full bg-[radial-gradient(ellipse_at_top,_rgba(246,72,56,0.18)_0%,_transparent_65%)]"></div>
                     </div>
 
-                    <div class="relative z-10 w-full max-w-[1040px] rounded-[14px] border border-white/15 bg-[#0A0808]/90 backdrop-blur-xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[365px]">
-
-                        <!-- Left App Sidebar with LIVE Search campus... Input -->
-                        <div class="hidden lg:flex lg:col-span-3 border-r border-white/10 p-5 flex-col justify-between bg-black/35">
-                            <div class="space-y-4">
-                                <div class="relative">
-                                    <svg class="w-3.5 h-3.5 text-white/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
-                                    <input id="workspaceCampusSearch" oninput="renderWorkspaceSidebarCampuses()" onkeydown="if(event.key==='Enter'){ const first=document.querySelector('#workspaceCampusList button'); if(first) first.click(); }" type="text" placeholder="Search campus..." class="w-full pl-8 pr-3 py-2 rounded-[8px] border border-white/15 bg-white/[0.03] text-[12px] text-white placeholder:text-white/40 focus:outline-none focus:border-crimzon">
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-6">
+                        <!-- Step 01 -->
+                        <div class="p-6 rounded-[14px] border border-white/15 bg-black/60 backdrop-blur-md flex flex-col justify-between gap-5 reveal">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-crimzon px-2.5 py-1 rounded-full bg-crimzon/10 border border-crimzon/30">Step 01 · Pre-Arrival</span>
+                                    <svg class="w-5 h-5 text-white/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                 </div>
-
-                                <div class="space-y-1 text-[13px]">
-                                    <button onclick="switchShowcaseTab(0)" data-snav="0" class="snav-btn w-full text-left px-3 py-2 rounded-[8px] flex items-center gap-2.5 bg-crimzon/15 text-white border border-crimzon/30">
-                                        <svg class="w-4 h-4 text-crimzon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                                        <span>Arrival Prep</span>
-                                    </button>
-                                    <button onclick="switchShowcaseTab(1)" data-snav="1" class="snav-btn w-full text-left px-3 py-2 rounded-[8px] flex items-center gap-2.5 text-white/65 hover:text-white">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-                                        <span>Arrival Kit</span>
-                                    </button>
-                                    <button onclick="switchShowcaseTab(2)" data-snav="2" class="snav-btn w-full text-left px-3 py-2 rounded-[8px] flex items-center gap-2.5 text-white/65 hover:text-white">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                                        <span>Aura &amp; Passes</span>
-                                    </button>
-                                </div>
-
-                                <div class="pt-3 border-t border-white/10 space-y-2">
-                                    <p class="font-mono text-[10px] uppercase tracking-wider text-white/40 px-2">Active Campuses</p>
-                                    <div id="workspaceCampusList" class="space-y-1 px-1 max-h-[165px] overflow-y-auto no-scrollbar"></div>
-                                </div>
+                                <h3 style="font-family: var(--font-display);" class="text-[20px] font-medium text-white tracking-[-0.02em]">Submit Your Questions First</h3>
+                                <p class="text-[13.5px] leading-relaxed text-white/75">
+                                    Share your questions on registrar seals, portal deadlines, or housing leases beforehand so your senior arrives prepared — zero wasted time.
+                                </p>
                             </div>
-
-                            <button onclick="openAppDemo('chat')" class="pt-3 border-t border-white/10 flex items-center justify-between text-left hover:text-crimzon transition-colors">
-                                <span class="text-[12px] text-white/85">Open Live App Demo →</span>
-                            </button>
+                            <p class="font-mono text-[11px] text-white/50 pt-3 border-t border-white/10">Async Prep · Zero Pressure</p>
                         </div>
 
-                        <!-- Center Dynamic Panel (3 Focused Tabs) -->
-                        <div class="lg:col-span-6 relative min-h-[360px] border-r border-white/10">
-
-                            <!-- TAB 0: PEER PREP & DO'S/DON'TS -->
-                            <div id="spanel-0" class="showcase-panel active p-6 md:p-7 flex flex-col justify-between">
-                                <div class="space-y-4">
-                                    <p class="text-[12px] text-white/50">Workspace / <span class="text-white">€100 Deep-Dive Paperwork &amp; Prep</span></p>
-                                    <h3 style="font-family: var(--font-display);" class="text-[22px] font-medium tracking-[-0.03em] text-white">Clear answers on university packets, leases, and budgets</h3>
-                                    <div class="space-y-2.5 text-[12px] leading-relaxed">
-                                        <div class="p-3 rounded-[9px] border border-white/10 bg-white/[0.025]">
-                                            <p class="font-mono text-[10px] uppercase text-crimzon mb-1">01 · Academic &amp; Portal Packet</p>
-                                            <p class="text-white/85">“Here is how I formatted my registrar seal and grading scale sheet for university enrollment.”</p>
-                                        </div>
-                                        <div class="p-3 rounded-[9px] border border-crimzon/45 bg-crimzon/[0.08]">
-                                            <p class="font-mono text-[10px] uppercase text-white mb-1">02 · Application Order &amp; Common Mistakes</p>
-                                            <p class="text-white/90">“Exact portal sequencing tips and document formatting mistakes to avoid from seniors who completed your intake.”</p>
-                                        </div>
-                                        <div class="p-3 rounded-[9px] border border-white/10 bg-white/[0.025]">
-                                            <p class="font-mono text-[10px] uppercase text-white/55 mb-1">03 · Housing &amp; Lease Check</p>
-                                            <p class="text-white/80">“Compare campus dorm waitlists against realistic neighborhood rents before wiring any deposit.”</p>
-                                        </div>
-                                    </div>
+                        <!-- Step 02 (Highlighted Center Focal Point) -->
+                        <div class="p-6 rounded-[14px] border border-crimzon/50 bg-gradient-to-b from-crimzon/[0.12] to-black/75 backdrop-blur-md shadow-[0_0_32px_-12px_rgba(246,72,56,0.45)] flex flex-col justify-between gap-5 reveal" style="transition-delay: 80ms;">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-white px-2.5 py-1 rounded-full bg-crimzon border border-crimzon">Step 02 · 1-on-1 Session</span>
+                                    <svg class="w-5 h-5 text-crimzon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                                 </div>
-                                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-white/50">
-                                    <span>60–70 min peer chat</span>
-                                    <button onclick="openAppDemo('chat')" class="text-crimzon hover:underline">Try in Live Chat Demo →</button>
-                                </div>
+                                <h3 style="font-family: var(--font-display);" class="text-[20px] font-medium text-white tracking-[-0.02em]">24h Async Q&amp;A or Live Call</h3>
+                                <p class="text-[13.5px] leading-relaxed text-white/85">
+                                    Choose a relaxed 24-hour written Q&amp;A or a 25-minute live voice call in your native language with a verified student already enrolled at your campus.
+                                </p>
                             </div>
-
-                            <!-- TAB 1: ARRIVAL KIT & PERKS -->
-                            <div id="spanel-1" class="showcase-panel p-6 md:p-7 flex flex-col justify-between">
-                                <div class="space-y-5">
-                                    <p class="text-[12px] text-white/50">Workspace / <span class="text-white">Arrival Kit &amp; Landing Pack</span></p>
-                                    <div>
-                                        <h3 style="font-family: var(--font-display);" class="text-[24px] font-medium tracking-[-0.03em] text-white">Weeks 1–2 Local Setup Tracker</h3>
-                                        <p class="text-[12.5px] text-white/55 mt-1">eSIMs, cross-border banking, city registration &amp; airport escort</p>
-                                    </div>
-                                    <div class="space-y-2.5 text-[12.5px]">
-                                        <div class="p-3 rounded-[9px] border border-white/10 bg-white/[0.02] flex items-center justify-between">
-                                            <span class="text-white">Airalo / Saily Student eSIM</span>
-                                            <span class="font-mono text-[10px] text-white/60">COMING SOON</span>
-                                        </div>
-                                        <div class="p-3 rounded-[9px] border border-white/10 bg-white/[0.02] flex items-center justify-between">
-                                            <span class="text-white">Revolut / Wise Student Banking</span>
-                                            <span class="font-mono text-[10px] text-white/60">COMING SOON</span>
-                                        </div>
-                                        <div class="p-3 rounded-[9px] border border-crimzon bg-crimzon/[0.12] flex items-center justify-between">
-                                            <span class="text-white font-medium">City Registration, Tax ID &amp; Transit Setup</span>
-                                            <span class="font-mono text-[10px] text-crimzon">€100–€120 PACK</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="pt-4 border-t border-white/10 flex items-center gap-3">
-                                    <button onclick="openAppDemo('arrival')" class="px-5 py-2.5 rounded-full bg-crimzon text-white text-[13px] font-medium">Try Interactive Arrival Kit</button>
-                                </div>
-                            </div>
-
-                            <!-- TAB 2: AURA & PASS LEDGER -->
-                            <div id="spanel-2" class="showcase-panel p-6 md:p-7 flex flex-col justify-between">
-                                <div class="space-y-5">
-                                    <p class="text-[12px] text-white/50">Workspace / <span class="text-white">Aura &amp; Session Ledger</span></p>
-                                    <div>
-                                        <h3 style="font-family: var(--font-display);" class="text-[24px] font-medium tracking-[-0.03em] text-white">Aura Read — Verified Accountability</h3>
-                                        <p class="text-[12.5px] text-white/55 mt-1">Synthesized from 42 completed student sessions</p>
-                                    </div>
-                                    <ul class="space-y-2.5 text-[13px] text-white/80">
-                                        <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-crimzon mt-1.5 shrink-0"></span><span>97/100 Aura across Accuracy, Speed &amp; Clarity</span></li>
-                                        <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-crimzon mt-1.5 shrink-0"></span><span>Negative feedback stays 100% public with mentor replies</span></li>
-                                        <li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-crimzon mt-1.5 shrink-0"></span><span>Digital #BTDT-XXXX Boarding Pass syncs every saved note</span></li>
-                                    </ul>
-                                </div>
-                                <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
-                                    <button onclick="openDirectoryView()" class="px-5 py-2.5 rounded-full bg-crimzon text-white text-[13px] font-medium">Inspect Mentor Profiles</button>
-                                    <button onclick="openAppDemo('wallet')" class="px-5 py-2.5 rounded-full border border-white/25 text-white/90 text-[13px]">Open Pass Wallet</button>
-                                </div>
-                            </div>
+                            <button onclick="openAppDemo('chat')" class="text-left font-mono text-[11.5px] text-crimzon hover:underline pt-3 border-t border-white/10">Try Interactive App Demo →</button>
                         </div>
 
-                        <!-- Right App Sidebar -->
-                        <div class="hidden lg:flex lg:col-span-3 p-5 flex-col justify-between bg-black/25">
-                            <div class="space-y-4">
-                                <p class="text-[13px] text-white/75">BTDT Insights</p>
-                                <div class="p-4 rounded-[10px] border border-crimzon/70 bg-crimzon/[0.08] shadow-[0_0_28px_-8px_rgba(246,72,56,0.65)] space-y-2">
-                                    <p class="text-[13px] font-medium text-white">BTDT recommends</p>
-                                    <p id="workspaceRecText" class="text-[12px] text-white/75 leading-relaxed">
-                                        Drop a transcript, lease draft, or course list in chat for line-by-line notes from your senior.
-                                    </p>
+                        <!-- Step 03 -->
+                        <div class="p-6 rounded-[14px] border border-white/15 bg-black/60 backdrop-blur-md flex flex-col justify-between gap-5 reveal" style="transition-delay: 160ms;">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono text-[11px] uppercase tracking-wider text-crimzon px-2.5 py-1 rounded-full bg-crimzon/10 border border-crimzon/30">Step 03 · Week 1 Setup</span>
+                                    <svg class="w-5 h-5 text-white/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                                 </div>
-                                <div class="p-3.5 rounded-[10px] border border-white/10 bg-white/[0.02] space-y-1.5">
-                                    <p class="font-mono text-[10px] uppercase text-white/45">Session Guarantee</p>
-                                    <p class="text-[12px] text-white/85">Verified &lt; 2h response window on active routes.</p>
-                                </div>
+                                <h3 style="font-family: var(--font-display);" class="text-[20px] font-medium text-white tracking-[-0.02em]">Keep Your Arrival Checklist</h3>
+                                <p class="text-[13.5px] leading-relaxed text-white/75">
+                                    Walk away with a personalized step-by-step guide for city hall registration, local bank accounts, transit passes, and eSIMs.
+                                </p>
                             </div>
-                            <p class="font-mono text-[10px] text-white/40">840+ verified peers · 14 languages</p>
+                            <p class="font-mono text-[11px] text-white/50 pt-3 border-t border-white/10">Verified by Student ID · 100% Private</p>
                         </div>
                     </div>
                 </div>
@@ -1019,70 +922,88 @@
                 <div class="relative w-full grid grid-cols-1 lg:grid-cols-3 gap-[20px] items-stretch">
                     <div class="pricing-orb" aria-hidden="true"></div>
 
-                    <!-- Tier 1: €20 -->
+                    <!-- Tier 1: €15 -->
                     <div class="relative z-10 crimzon-card p-[24px] flex flex-col justify-between gap-[32px] backdrop-blur-sm reveal">
                         <div class="space-y-[36px]">
                             <div class="space-y-1.5">
-                                <p class="crimzon-body">Base Counseling</p>
-                                <div class="flex items-baseline gap-1.5"><h2 id="price1" class="crimzon-h2">€20</h2><span class="text-[16px] text-white/75">/ 20 min</span></div>
-                                <p class="crimzon-body text-white pt-1">Quick reality check on courses &amp; dorms</p>
+                                <p class="crimzon-body">Async Q&amp;A Pass</p>
+                                <div class="flex items-baseline gap-1.5"><h2 id="price1" class="crimzon-h2">€15</h2><span class="text-[16px] text-white/75">/ 24h async chat</span></div>
+                                <p class="crimzon-body text-white pt-1">No stressful timer — submit your questions &amp; get detailed answers</p>
                             </div>
                             <div class="space-y-2.5">
                                 <p class="crimzon-meta text-white/75 uppercase">FEATURES</p>
                                 <ul class="space-y-2 crimzon-meta text-white/80">
-                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>20-min live structured text chat</span></li>
-                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Course &amp; faculty honest breakdown</span></li>
+                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Submit top 3 questions before starting</span></li>
+                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>24-hour relaxed async follow-up chat</span></li>
                                     <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Real rent &amp; monthly budget guide</span></li>
-                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Permanent saved chat transcript</span></li>
+                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Permanent saved Q&amp;A transcript</span></li>
                                 </ul>
                             </div>
                         </div>
-                        <div class="space-y-5"><div class="h-px w-full bg-white/20"></div><button onclick="pickTierAndBrowse(20)" class="btn-hollow w-full border border-white/15">Get started</button></div>
+                        <div class="space-y-5"><div class="h-px w-full bg-white/20"></div><button onclick="pickTierAndBrowse(15)" class="btn-hollow w-full border border-white/15">Get started</button></div>
                     </div>
 
-                    <!-- Tier 2: €100 -->
-                    <div class="relative z-10 border border-white/20 bg-black/55 backdrop-blur-md p-[24px] flex flex-col justify-between gap-[32px] reveal" style="transition-delay: 80ms;">
+                    <!-- Tier 2: €25 -->
+                    <div class="relative z-10 border border-crimzon/50 bg-gradient-to-b from-crimzon/[0.1] to-black/70 backdrop-blur-md p-[24px] flex flex-col justify-between gap-[32px] reveal" style="transition-delay: 80ms;">
                         <div class="space-y-[36px]">
                             <div class="space-y-1.5">
-                                <p class="crimzon-body">Deep-Dive Paperwork &amp; Prep</p>
+                                <p class="crimzon-body">1-on-1 Call + Custom Checklist</p>
                                 <div class="flex items-center justify-between gap-2">
-                                    <div class="flex items-baseline gap-1.5"><h2 id="price2" class="crimzon-h2">€100</h2><span class="text-[16px] text-white/75">/ 60–70 min</span></div>
+                                    <div class="flex items-baseline gap-1.5"><h2 id="price2" class="crimzon-h2">€25</h2><span class="text-[16px] text-white/75">/ 25 min call</span></div>
                                     <span class="text-[12px] font-medium px-2 py-1 rounded-[3px] border border-crimzon bg-crimzon/15 text-white">Popular</span>
                                 </div>
-                                <p class="crimzon-body text-white pt-1">60–70 min document checklist &amp; prep session</p>
+                                <p class="crimzon-body text-white pt-1">Talk face-to-face + get a custom written landing checklist</p>
                             </div>
                             <div class="space-y-2.5">
                                 <p class="crimzon-meta text-white/75 uppercase">FEATURES</p>
                                 <ul class="space-y-2 crimzon-meta text-white/80">
-                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Transcript &amp; university portal formatting</span></li>
-                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Pre-departure packet order &amp; pitfalls to avoid</span></li>
-                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Housing lease &amp; deposit safety review</span></li>
-                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Native language chat + digital Boarding Pass</span></li>
+                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Pre-call question form (mentor prepares first)</span></li>
+                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>25-min voice/video call — zero frantic typing</span></li>
+                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Housing lease &amp; deposit safety check</span></li>
+                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Written post-call checklist + Boarding Pass</span></li>
                                 </ul>
                             </div>
                         </div>
-                        <div class="space-y-5"><div class="h-px w-full bg-white/20"></div><button onclick="pickTierAndBrowse(100)" class="btn-fill w-full"><span>Get started</span><svg class="arrow-svg w-[14px] h-[14px]" viewBox="0 0 13.5 13.5" fill="none"><path d="M 6.253 1.331 C 6.527 1.056 6.972 1.056 7.247 1.331 L 12.169 6.253 C 12.443 6.527 12.443 6.973 12.169 7.247 L 7.247 12.169 C 6.972 12.444 6.527 12.444 6.253 12.169 C 5.978 11.894 5.978 11.449 6.253 11.175 L 9.974 7.453 L 1.828 7.453 C 1.44 7.453 1.125 7.138 1.125 6.75 C 1.125 6.362 1.44 6.047 1.828 6.047 L 9.974 6.047 L 6.253 2.325 C 5.978 2.051 5.978 1.605 6.253 1.331 Z" fill="#151515"/></svg></button></div>
+                        <div class="space-y-5"><div class="h-px w-full bg-white/20"></div><button onclick="pickTierAndBrowse(25)" class="btn-fill w-full"><span>Get started</span><svg class="arrow-svg w-[14px] h-[14px]" viewBox="0 0 13.5 13.5" fill="none"><path d="M 6.253 1.331 C 6.527 1.056 6.972 1.056 7.247 1.331 L 12.169 6.253 C 12.443 6.527 12.443 6.973 12.169 7.247 L 7.247 12.169 C 6.972 12.444 6.527 12.444 6.253 12.169 C 5.978 11.894 5.978 11.449 6.253 11.175 L 9.974 7.453 L 1.828 7.453 C 1.44 7.453 1.125 7.138 1.125 6.75 C 1.125 6.362 1.44 6.047 1.828 6.047 L 9.974 6.047 L 6.253 2.325 C 5.978 2.051 5.978 1.605 6.253 1.331 Z" fill="#151515"/></svg></button></div>
                     </div>
 
-                    <!-- Tier 3: €100–€120 -->
+                    <!-- Tier 3: €80–€100 -->
                     <div class="relative z-10 crimzon-card p-[24px] flex flex-col justify-between gap-[32px] backdrop-blur-sm reveal" style="transition-delay: 160ms;">
                         <div class="space-y-[36px]">
                             <div class="space-y-1.5">
-                                <p class="crimzon-body">Post-Arrival Landing Pack</p>
-                                <div class="flex items-baseline gap-1.5"><h2 id="price3" class="crimzon-h2">€100–€120</h2><span class="text-[16px] text-white/75">/ Weeks 1–2</span></div>
-                                <p class="crimzon-body text-white pt-1">Complete local setup after touchdown</p>
+                                <p class="crimzon-body">Full Arrival Concierge</p>
+                                <div class="flex items-baseline gap-1.5"><h2 id="price3" class="crimzon-h2">€80–€100</h2><span class="text-[16px] text-white/75">/ Weeks 1–2</span></div>
+                                <p class="crimzon-body text-white pt-1">Complete paperwork &amp; local setup after touchdown</p>
                             </div>
                             <div class="space-y-2.5">
                                 <p class="crimzon-meta text-white/75 uppercase">FEATURES</p>
                                 <ul class="space-y-2 crimzon-meta text-white/80">
-                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>City hall registration, tax ID &amp; residence permit steps</span></li>
-                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Local bank account &amp; eSIM setup</span></li>
-                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>14 days of dedicated mentor chat</span></li>
+                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Pre-arrival document formatting walkthrough</span></li>
+                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>City hall registration, tax ID &amp; local bank setup</span></li>
+                                    <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>14 days of dedicated async mentor chat</span></li>
                                     <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg><span>Optional +€40 Airport Meet &amp; Greet</span></li>
                                 </ul>
                             </div>
                         </div>
-                        <div class="space-y-5"><div class="h-px w-full bg-white/20"></div><button onclick="pickTierAndBrowse(120)" class="btn-hollow w-full border border-white/15">Get started</button></div>
+                        <div class="space-y-5"><div class="h-px w-full bg-white/20"></div><button onclick="pickTierAndBrowse(100)" class="btn-hollow w-full border border-white/15">Get started</button></div>
+                    </div>
+                </div>
+
+                <!-- Verification & Privacy Guarantee Strip -->
+                <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 reveal">
+                    <div class="p-4 rounded-[12px] border border-white/15 bg-white/[0.025] flex items-start gap-3">
+                        <svg class="w-5 h-5 text-[#4ade80] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <div>
+                            <p class="text-[13.5px] font-medium text-white">100% Student-Verified Mentors</p>
+                            <p class="text-[12px] text-white/65 mt-0.5">Every senior is verified using their active university ID and campus enrollment documents before joining.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-[12px] border border-white/15 bg-white/[0.025] flex items-start gap-3">
+                        <svg class="w-5 h-5 text-crimzon shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        <div>
+                            <p class="text-[13.5px] font-medium text-white">Strict Document Privacy</p>
+                            <p class="text-[12px] text-white/65 mt-0.5">Any transcripts, IDs, or leases shared for feedback are kept strictly confidential 1-on-1 and never shared with third parties.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -1384,9 +1305,9 @@
                         </div>
                         <form id="profileBookingForm" class="relative z-10 space-y-4">
                             <div class="space-y-2.5">
-                                <label class="block cursor-pointer"><input type="radio" name="bookTier" value="20" data-name="Base Counseling (20 min)" checked onchange="updateBookingTotal()" class="pkg-radio sr-only"><div class="pkg-box border border-white/15 bg-white/[0.02] p-3.5 rounded-[10px] transition-all flex items-start justify-between gap-3"><div><p class="text-[14px] font-medium text-white">Base Counseling</p><p class="text-[12px] text-white/60 mt-0.5">20-min live text chat · Course, dorm &amp; budget</p></div><span class="font-mono text-[15px] font-medium text-white shrink-0">€20</span></div></label>
-                                <label class="block cursor-pointer"><input type="radio" name="bookTier" value="100" data-name="Deep-Dive Paperwork & Prep (60–70 min)" onchange="updateBookingTotal()" class="pkg-radio sr-only"><div class="pkg-box border border-white/15 bg-white/[0.02] p-3.5 rounded-[10px] transition-all flex items-start justify-between gap-3"><div><p class="text-[14px] font-medium text-white">Deep-Dive Paperwork &amp; Prep</p><p class="text-[12px] text-white/60 mt-0.5">60–70 min peer do's/don'ts + packet checklist</p></div><span class="font-mono text-[15px] font-medium text-crimzon shrink-0">€100</span></div></label>
-                                <label class="block cursor-pointer"><input type="radio" name="bookTier" value="120" data-name="Post-Arrival Pack (Weeks 1–2)" onchange="updateBookingTotal()" class="pkg-radio sr-only"><div class="pkg-box border border-white/15 bg-white/[0.02] p-3.5 rounded-[10px] transition-all flex items-start justify-between gap-3"><div><p class="text-[14px] font-medium text-white">Post-Arrival Pack</p><p class="text-[12px] text-white/60 mt-0.5">Weeks 1–2 local docs, bank, eSIM &amp; setup</p></div><span class="font-mono text-[15px] font-medium text-white shrink-0">€120</span></div></label>
+                                <label class="block cursor-pointer"><input type="radio" name="bookTier" value="15" data-name="Async Q&A Pass (24h)" checked onchange="updateBookingTotal()" class="pkg-radio sr-only"><div class="pkg-box border border-white/15 bg-white/[0.02] p-3.5 rounded-[10px] transition-all flex items-start justify-between gap-3"><div><p class="text-[14px] font-medium text-white">Async Q&amp;A Pass</p><p class="text-[12px] text-white/60 mt-0.5">24h async Q&amp;A · Submit top 3 questions first</p></div><span class="font-mono text-[15px] font-medium text-white shrink-0">€15</span></div></label>
+                                <label class="block cursor-pointer"><input type="radio" name="bookTier" value="25" data-name="1-on-1 Call + Custom Checklist (25 min)" onchange="updateBookingTotal()" class="pkg-radio sr-only"><div class="pkg-box border border-white/15 bg-white/[0.02] p-3.5 rounded-[10px] transition-all flex items-start justify-between gap-3"><div><p class="text-[14px] font-medium text-white">1-on-1 Call + Checklist</p><p class="text-[12px] text-white/60 mt-0.5">25-min call + personalized written checklist</p></div><span class="font-mono text-[15px] font-medium text-crimzon shrink-0">€25</span></div></label>
+                                <label class="block cursor-pointer"><input type="radio" name="bookTier" value="100" data-name="Full Arrival Concierge (Weeks 1–2)" onchange="updateBookingTotal()" class="pkg-radio sr-only"><div class="pkg-box border border-white/15 bg-white/[0.02] p-3.5 rounded-[10px] transition-all flex items-start justify-between gap-3"><div><p class="text-[14px] font-medium text-white">Full Arrival Concierge</p><p class="text-[12px] text-white/60 mt-0.5">Weeks 1–2 local docs, bank, eSIM &amp; setup</p></div><span class="font-mono text-[15px] font-medium text-white shrink-0">€100</span></div></label>
                             </div>
                             <label class="flex items-start gap-3 p-3.5 rounded-[10px] border border-white/15 bg-white/[0.02] cursor-pointer">
                                 <input id="bookAirportAddon" type="checkbox" onchange="updateBookingTotal()" class="mt-1 w-4 h-4 accent-[#f64838] rounded shrink-0">
@@ -1425,7 +1346,7 @@
                 <div id="iphone18pmWrap" class="relative z-[5]" style="width:320px; height:653px; will-change:transform;">
                     <div id="iphone18pmChassis" class="absolute top-0 left-0 origin-top-left" style="width:490px; height:1000px; transform:translate3d(0,0,0) scale(0.653); will-change:transform;">
                         <div class="absolute overflow-hidden bg-black" style="left:25px; top:22px; width:440px; height:956px; border-radius:62px;">
-                            <iframe id="iosDemoFrame" src="./ios-phone.html?v=20261126_v5" class="w-full h-full border-0 bg-black" title="BTDT iPhone 18 Pro Max"></iframe>
+                            <iframe id="iosDemoFrame" src="./ios-phone.html?v=20261129_v6" class="w-full h-full border-0 bg-black" title="BTDT iPhone 18 Pro Max"></iframe>
                         </div>
                         <img src="./media/ios27/bezel_iphone18promax_black_v2.png" alt="iPhone 18 Pro Max Hardware Frame" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-20" />
                     </div>

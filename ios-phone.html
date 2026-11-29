@@ -167,7 +167,7 @@
       z-index: 9500;
       background: transparent;
       border: 0;
-      cursor: pointer;
+      pointer-events: none;
     }
     .ios-home-pill {
       width: 144px;
@@ -176,6 +176,8 @@
       background: rgba(255, 255, 255, 0.9);
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
       transition: transform 0.14s ease;
+      pointer-events: auto;
+      cursor: pointer;
     }
     .ios-home-indicator-wrap.dark-bar .ios-home-pill {
       background: rgba(0, 0, 0, 0.8);
@@ -1865,7 +1867,7 @@
         setPageHtml(`
           <div class="page btdt-app-page" data-name="student-onboard">
             <div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner"><div class="left"><a class="link" onclick="btdtBack('role_gate')">← Role</a></div><div class="title">Student Route</div></div></div>
-            <div class="page-content">
+            <div class="page-content" style="padding-bottom:56px;">
               <div style="margin:14px 0 14px;"><h2 class="btdt-h2">Where are you headed?</h2><p style="font-size:13px;color:rgba(255,255,255,0.65);margin:4px 0 0;">Instant match with peers from your home country.</p></div>
               <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px;">
                 <div><label class="btdt-mono" style="color:rgba(255,255,255,0.55);">HOME COUNTRY</label><select id="f7HomeIso" class="btdt-select" onchange="onStudentPickChange()">${S.homeCountries.map((c) => `<option value="${c.iso}" ${c.iso === state.homeIso ? "selected" : ""}>${c.name} (${c.iso})</option>`).join("")}</select></div>
@@ -1873,7 +1875,7 @@
                 <div><label class="btdt-mono" style="color:rgba(255,255,255,0.55);">INTAKE TERM</label><select id="f7IntakeTerm" class="btdt-select" onchange="onStudentPickChange()"><option value="Winter 2026" ${state.intakeTerm === "Winter 2026" ? "selected" : ""}>Winter 2026</option><option value="Spring 2027" ${state.intakeTerm === "Spring 2027" ? "selected" : ""}>Spring 2027</option></select></div>
               </div>
               <div class="btdt-card" style="display:flex;align-items:center;gap:11px;margin-bottom:16px;"><img src="./media/unis/${u.id}.svg" class="uni-logo-pill" alt="${u.shortName}" /><div style="min-width:0;flex:1;"><div style="font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.name}</div><div class="btdt-mono" style="color:#4ade80;margin-top:2px;">${getRoutePeers().length} home-country peers online</div></div></div>
-              <button class="btdt-btn-fill" onclick="enterStudentApp()">Enter Student App →</button>
+              <button type="button" class="btdt-btn-fill" onclick="enterStudentApp()">Enter Student App →</button>
             </div>
           </div>
         `, false);

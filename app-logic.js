@@ -134,7 +134,7 @@
   }
 
   function initHeroHeadline() {
-    animateWordsIn(document.getElementById("heroH1"), "The peer network that’s been there before you", 105);
+    animateWordsIn(document.getElementById("heroH1"), "Find your student buddy before you move abroad", 95);
   }
 
   function renderCampusSurfaces() {
@@ -163,7 +163,20 @@
       </div>
     `;
     }).join("");
-    document.getElementById("campusMarqueeTrack").innerHTML = marqueeHtml + marqueeHtml;
+    const track = document.getElementById("campusMarqueeTrack");
+    if (track) {
+      track.innerHTML = marqueeHtml + marqueeHtml;
+      if (!track.dataset.touchBound) {
+        track.dataset.touchBound = "1";
+        const pauseTrack = () => { track.style.animationPlayState = "paused"; };
+        const playTrack = () => { track.style.animationPlayState = "running"; };
+        track.addEventListener("touchstart", pauseTrack, { passive: true });
+        track.addEventListener("touchend", playTrack, { passive: true });
+        track.addEventListener("touchcancel", playTrack, { passive: true });
+        track.addEventListener("pointerdown", pauseTrack);
+        track.addEventListener("pointerup", playTrack);
+      }
+    }
 
     document.getElementById("navCampusesList").innerHTML = S.universities.map((u) => {
       const font1 = u.lockupFont1 || u.brandStyle || `font-family:${u.font || "var(--font-display)"}; font-weight:700;`;
@@ -926,9 +939,12 @@
     document.getElementById("pLabelRight")?.classList.toggle("text-white", pricingAirportOn);
     document.getElementById("pLabelRight")?.classList.toggle("text-white/60", !pricingAirportOn);
     const add = pricingAirportOn ? 40 : 0;
-    document.getElementById("price1").textContent = `€${20 + add}`;
-    document.getElementById("price2").textContent = `€${100 + add}`;
-    document.getElementById("price3").textContent = pricingAirportOn ? "€140–€160" : "€100–€120";
+    const p1 = document.getElementById("price1");
+    const p2 = document.getElementById("price2");
+    const p3 = document.getElementById("price3");
+    if (p1) p1.textContent = `€${15 + add}`;
+    if (p2) p2.textContent = `€${25 + add}`;
+    if (p3) p3.textContent = pricingAirportOn ? "€120–€140" : "€80–€100";
   };
 
   window.pickTierAndBrowse = (tierValue) => {
@@ -939,7 +955,7 @@
 
   window.updateBookingTotal = () => {
     const sel = document.querySelector('input[name="bookTier"]:checked');
-    const base = sel ? parseInt(sel.value, 10) : 20;
+    const base = sel ? parseInt(sel.value, 10) : 15;
     const add = document.getElementById("bookAirportAddon")?.checked ? 40 : 0;
     document.getElementById("bookLiveTotal").textContent = `€${base + add}`;
   };
