@@ -2,7 +2,7 @@
   <path d="M2 7 C2 4.8 3.8 3 6 3 H36 C38.2 3 40 4.8 40 7 V12 C37.8 12 36 13.8 36 16 C36 18.2 37.8 20 40 20 V27 C40 29.2 38.2 31 36 31 H6 C3.8 31 2 29.2 2 27 V20 C4.2 20 6 18.2 6 16 C6 13.8 4.2 12 2 12 Z" fill="#ffffff" />
   <line x1="25" y1="5" x2="25" y2="29" stroke="#09090b" stroke-width="1.5" stroke-dasharray="2.5 2.5" opacity="0.35" />
   <path d="M10 16.5 L14 20.5 L21 12" stroke="#09090b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="31.5" cy="16.5" r="2.8" fill="#f64838" />
+  <circle cx="31.5" cy="16.5" r="2.8" fill="#ff5a2e" />
   <text x="50" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Space Grotesk', 'Plus Jakarta Sans', sans-serif" font-size="24" font-weight="800" letter-spacing="-0.04em" fill="#ffffff">BTDT</text>
   <text x="2" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Inter', sans-serif" font-size="8.6" font-weight="600" letter-spacing="0.06em" fill="rgba(255,255,255,0.68)">BEEN THERE, DONE THAT</text>
 </svg>

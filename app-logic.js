@@ -4,7 +4,7 @@
   let currentView = "landing"; // landing | directory | profile | demo
   let dirVisibleCount = 9;
   let activePeer = null;
-  let preferredTier = 20;
+  let preferredTier = 15;
   let pricingAirportOn = false;
   let activeWaitlistLabel = "";
   const gdprPrefs = { analytics: false, perks: false };
@@ -125,7 +125,23 @@
     `;
   }
 
-  function animateWordsIn(el, text, stepMs = 105) {
+  function animateCharsIn(el, text, stepMs = 15, startDelayMs = 380) {
+    if (!el) return;
+    let charIdx = 0;
+    el.innerHTML = text
+      .split(" ")
+      .map((word) => {
+        const chars = Array.from(word).map((ch) => {
+          const delay = startDelayMs + charIdx * stepMs;
+          charIdx++;
+          return `<span class="hero-char" style="animation-delay:${delay}ms">${ch}</span>`;
+        }).join("");
+        return `<span class="inline-block whitespace-nowrap">${chars}</span>`;
+      })
+      .join(" ");
+  }
+
+  function animateWordsIn(el, text, stepMs = 45) {
     if (!el) return;
     el.innerHTML = text
       .split(" ")
@@ -133,8 +149,13 @@
       .join(" ");
   }
 
+  window.animateCharsIn = animateCharsIn;
+  window.animateWordsIn = animateWordsIn;
+
   function initHeroHeadline() {
-    animateWordsIn(document.getElementById("heroH1"), "Find your student buddy before you move abroad", 95);
+    const el = document.getElementById("heroH1");
+    if (!el || el.querySelector(".hero-char")) return;
+    animateCharsIn(el, "Find your student buddy before you move abroad", 24, 380);
   }
 
   function renderCampusSurfaces() {
@@ -145,7 +166,7 @@
       const line2 = u.lockupLine2 || `${u.city} · ${u.iso}`;
       const safeName = u.name.replace(/'/g, "\\'");
       return `
-      <div onclick="if(!window.getSelection()?.toString()) openDirectoryForUni('${safeName}')" class="inline-flex items-center gap-3.5 px-4 py-2.5 rounded-[12px] bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 hover:border-white/40 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.5)] hover:shadow-[0_4px_20px_rgba(246,72,56,0.25)] transition-all duration-200 shrink-0 group select-text cursor-pointer hover:scale-[1.02]">
+      <div onclick="if(!window.getSelection()?.toString()) openDirectoryForUni('${safeName}')" class="inline-flex items-center gap-3.5 px-4 py-2.5 rounded-[12px] bg-[#1b191a]/90 hover:bg-[#232022] border border-white/10 hover:border-crimzon/50 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:shadow-[0_4px_20px_rgba(255,90,46,0.22)] transition-all duration-200 shrink-0 group select-text cursor-pointer hover:scale-[1.02]">
         <div class="w-11 h-11 rounded-[9px] bg-white flex items-center justify-center p-1.5 shrink-0 shadow-sm group-hover:scale-105 transition-transform">
           <img src="./media/unis/${u.id}.svg" alt="${u.shortName} emblem" class="max-h-full max-w-full object-contain" />
         </div>
@@ -310,8 +331,8 @@
         </div>
 
         <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-          <span class="font-mono text-[12px] text-white/70">From <strong class="text-white">€20</strong></span>
-          <span class="text-[13px] font-medium text-white">View Full Profile →</span>
+          <span class="font-mono text-[12px] text-[#8c8587]">From <strong class="text-white">€15</strong></span>
+          <span class="font-mono text-[11.5px] uppercase text-crimzon">View Profile →</span>
         </div>
       </article>
     `;
@@ -435,11 +456,11 @@
               <span class="font-mono text-[10px] uppercase tracking-wider text-crimzon">${perk.tag}</span>
               <span class="iso-pill">${perk.badge}</span>
             </div>
-            <h4 style="font-family: var(--font-display);" class="text-[18px] font-medium text-white">${perk.title}</h4>
-            <p class="font-mono text-[11px] text-white/50">${perk.partners}</p>
-            <p class="crimzon-meta text-white/75 leading-relaxed">${perk.desc}</p>
+            <h4 class="altiq-h3">${perk.title}</h4>
+            <p class="font-mono text-[11px] text-[#8c8587]">${perk.partners}</p>
+            <p class="crimzon-meta text-[#a39c9e] leading-relaxed">${perk.desc}</p>
           </div>
-          <button onclick="toggleArrivalWaitlist('${perk.id}')" class="w-full py-2.5 px-3 rounded-[8px] border text-[12.5px] font-medium transition-colors ${joined ? "border-crimzon bg-crimzon text-white" : "border-white/20 bg-white/[0.03] text-white hover:border-white/40"}">
+          <button onclick="toggleArrivalWaitlist('${perk.id}')" class="w-full py-2.5 px-3 rounded-[6px] border font-mono text-[11px] uppercase tracking-wider transition-colors ${joined ? "border-crimzon bg-crimzon text-white" : "border-white/15 bg-[#0f0e0f] text-white hover:border-crimzon/60"}">
             ${joined ? "Perks Unlocked — Waitlist Active" : "Notify Me / Unlock Student Perks"}
           </button>
         </div>
@@ -594,6 +615,7 @@
     if (gb) gb.style.display = "none";
     const pp = document.getElementById("privacyPill");
     if (pp) pp.style.display = "none";
+    setTimeout(() => window.dispatchEvent(new Event("scroll")), 20);
   }
 
   function showLanding(scrollTop = false) {
@@ -611,7 +633,7 @@
     sv.classList.remove("view-enter");
     void sv.offsetWidth;
     sv.classList.add("view-enter");
-    animateWordsIn(document.getElementById("storyHeadline"), "Why I’m Building BTDT", 95);
+    animateWordsIn(document.getElementById("storyHeadline"), "Why I’m Building BTDT", 45);
     jumpScrollTop();
   }
 
@@ -623,7 +645,7 @@
     dv.classList.remove("view-enter");
     void dv.offsetWidth;
     dv.classList.add("view-enter");
-    animateWordsIn(document.getElementById("dirHeadline"), "Enrolled Peers Directory", 95);
+    animateWordsIn(document.getElementById("dirHeadline"), "Enrolled Peers Directory", 45);
     renderDirectoryCampusPills();
     renderDirectoryPeers();
     jumpScrollTop();
@@ -1154,13 +1176,83 @@
     }
   });
 
-  // 144Hz Delta-Time Smooth Scroll Engine (works cleanly across Landing, Directory, and Profile views)
+  // 240Hz Silky Lenis-Grade Smooth Scroll Engine + Unified Parallax/Timeline Frame Loop
   const scrollState = {
     targetY: window.scrollY || 0,
     currentY: window.scrollY || 0,
     rafId: 0,
     lastT: 0
   };
+  let mouseParallaxX = 0;
+  let mouseParallaxY = 0;
+  let heroLayersCache = null;
+  let lastNavScrollY = window.scrollY || 0;
+
+  function updateScrollDrivenEffects(scrollY) {
+    const header = document.getElementById("altiqHeader");
+    if (header) {
+      const isLanding = currentView === "landing";
+      const isScrolled = scrollY > 36 || !isLanding;
+      header.classList.toggle("is-scrolled", isScrolled);
+
+      const dropdownOpen = !document.getElementById("campusesDropdownMenu")?.classList.contains("hidden");
+      const mobileOpen = !document.getElementById("mobileNav")?.classList.contains("hidden");
+      const delta = scrollY - lastNavScrollY;
+
+      if (!isLanding || scrollY <= 120 || dropdownOpen || mobileOpen) {
+        header.classList.remove("is-hidden");
+      } else if (delta > 3.5) {
+        header.classList.add("is-hidden");
+      } else if (delta < -3.5) {
+        header.classList.remove("is-hidden");
+      }
+      lastNavScrollY = scrollY;
+    }
+
+    if (!heroLayersCache) {
+      heroLayersCache = Array.from(document.querySelectorAll("#heroSection .mountain-layer[data-parallax-speed]"));
+    }
+    if (heroLayersCache.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const sy = Math.min(scrollY, window.innerHeight * 1.25);
+      heroLayersCache.forEach((el) => {
+        const speed = parseFloat(el.dataset.parallaxSpeed || "40");
+        const factor = speed / 100;
+        const py = sy * factor * 0.34 + mouseParallaxY * factor * 10;
+        const px = mouseParallaxX * factor * 16;
+        el.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
+      });
+    }
+
+    // Continuous section-relative scroll depth (Exact Altiq Depth 0.25 / 0.85 / 0.90 / 1.05 / 1.08 / 1.10 parallax)
+    if (currentView === "landing" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll("[data-scroll-depth]").forEach((el) => {
+        const depth = parseFloat(el.dataset.scrollDepth || "1");
+        if (el.closest("#heroSection")) {
+          // Hero items drift downward gently as the mountain horizon scrolls away
+          const sy = Math.min(scrollY, window.innerHeight * 1.2);
+          const offset = (1 - depth) * sy * 0.42;
+          el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+        } else {
+          const rect = el.getBoundingClientRect();
+          const vh = window.innerHeight || 900;
+          const centerDelta = (rect.top + rect.height * 0.5) - vh * 0.5;
+          const offset = (depth - 1) * centerDelta * -0.35;
+          el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+        }
+      });
+    }
+
+    const beamFill = document.getElementById("timelineBeamFill");
+    const howSec = document.getElementById("how-it-works");
+    if (beamFill && howSec) {
+      const rect = howSec.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const totalTravel = rect.height + vh * 0.35;
+      const progressed = (vh * 0.72) - rect.top;
+      const progress = Math.max(0.08, Math.min(1, progressed / Math.max(1, totalTravel)));
+      beamFill.style.transform = `scaleY(${progress.toFixed(4)})`;
+    }
+  }
 
   function maxScrollY() {
     return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -1171,25 +1263,29 @@
     scrollState.targetY = 0;
     scrollState.currentY = 0;
     window.scrollTo(0, 0);
+    updateScrollDrivenEffects(0);
   }
 
   function startScrollLoop() {
     if (scrollState.rafId) return;
     scrollState.lastT = performance.now();
     const tick = (now) => {
-      const dt = Math.min(0.05, Math.max(0.002, (now - scrollState.lastT) / 1000));
+      const dt = Math.min(0.04, Math.max(0.001, (now - scrollState.lastT) / 1000));
       scrollState.lastT = now;
       scrollState.targetY = Math.max(0, Math.min(maxScrollY(), scrollState.targetY));
-      const alpha = 1 - Math.exp(-10.5 * dt);
+      // Tuned Lenis-equivalent exponential damping for glassy 120Hz/240Hz inertia
+      const alpha = 1 - Math.exp(-8.5 * dt);
       scrollState.currentY += (scrollState.targetY - scrollState.currentY) * alpha;
       const diff = Math.abs(scrollState.targetY - scrollState.currentY);
-      if (diff < 0.45) {
+      if (diff < 0.08) {
         scrollState.currentY = scrollState.targetY;
-        window.scrollTo(0, Math.round(scrollState.currentY));
+        window.scrollTo({ top: scrollState.currentY, behavior: "instant" });
+        updateScrollDrivenEffects(scrollState.currentY);
         scrollState.rafId = 0;
         return;
       }
-      window.scrollTo(0, scrollState.currentY);
+      window.scrollTo({ top: scrollState.currentY, behavior: "instant" });
+      updateScrollDrivenEffects(scrollState.currentY);
       scrollState.rafId = requestAnimationFrame(tick);
     };
     scrollState.rafId = requestAnimationFrame(tick);
@@ -1206,12 +1302,16 @@
   }
 
   function initSmoothScrollPhysics() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.addEventListener("scroll", () => updateScrollDrivenEffects(window.scrollY), { passive: true });
+      return;
+    }
 
     window.addEventListener("scroll", () => {
       if (!scrollState.rafId) {
         scrollState.currentY = window.scrollY;
         scrollState.targetY = window.scrollY;
+        requestAnimationFrame(() => updateScrollDrivenEffects(window.scrollY));
       }
     }, { passive: true });
 
@@ -1220,9 +1320,9 @@
       if (document.querySelector(".fixed.flex[data-lenis-prevent], #gdprModal.flex")) return;
       if (e.target instanceof Element && e.target.closest("[data-lenis-prevent], select, textarea, iframe, #navCampusesList, #workspaceCampusList")) return;
 
-      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1;
+      const unit = e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? window.innerHeight : 1;
       const dy = e.deltaY * unit;
-      if (Math.abs(dy) < 0.1) return;
+      if (Math.abs(dy) < 0.05) return;
 
       e.preventDefault();
       if (!scrollState.rafId) {
@@ -1234,40 +1334,93 @@
     }, { passive: false });
   }
 
+  window.openChecklistWithEmail = () => {
+    const edgeVal = document.getElementById("edgeEmailInput")?.value.trim();
+    const clInput = document.getElementById("clEmail");
+    if (edgeVal && clInput) clInput.value = edgeVal;
+    window.openModal("checklistModal");
+  };
+
+  function initFloatingNavbar() {
+    updateScrollDrivenEffects(window.scrollY || 0);
+  }
+
   function initHeroParallax() {
-    const el = document.getElementById("heroParallax");
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let tx = 0, ty = 0, cx = 0, cy = 0, rafId = 0, lastT = performance.now();
-    function tick(now) {
-      const dt = Math.min(0.05, Math.max(0.004, (now - lastT) / 1000));
-      lastT = now;
-      const alpha = 1 - Math.exp(-5.2 * dt);
-      cx += (tx - cx) * alpha;
-      cy += (ty - cy) * alpha;
-      el.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
-      if (Math.abs(tx - cx) > 0.04 || Math.abs(ty - cy) > 0.04) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        rafId = 0;
-      }
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     window.addEventListener("mousemove", (e) => {
-      tx = ((e.clientX / window.innerWidth) - 0.5) * -22;
-      ty = ((e.clientY / window.innerHeight) - 0.5) * -14;
-      if (!rafId) {
-        lastT = performance.now();
-        rafId = requestAnimationFrame(tick);
+      mouseParallaxX = (e.clientX / window.innerWidth) - 0.5;
+      mouseParallaxY = (e.clientY / window.innerHeight) - 0.5;
+      if (!scrollState.rafId) {
+        requestAnimationFrame(() => updateScrollDrivenEffects(window.scrollY || 0));
       }
     }, { passive: true });
+    updateScrollDrivenEffects(window.scrollY || 0);
+  }
+
+  function initMarqueeTouchPause() {
+    const track = document.getElementById("campusMarqueeTrack");
+    if (!track) return;
+    track.addEventListener("touchstart", () => track.classList.add("is-paused"), { passive: true });
+    track.addEventListener("touchend", () => setTimeout(() => track.classList.remove("is-paused"), 1200), { passive: true });
+  }
+
+  function initWordReveals() {
+    const targets = document.querySelectorAll('#landingView .altiq-h2, #marquee [data-i18n="marquee.title"], #contact .crimzon-body');
+    targets.forEach((el) => {
+      if (el.dataset.wordWrapped) return;
+      const text = el.textContent.trim();
+      if (!text) return;
+      el.dataset.wordWrapped = "1";
+      el.classList.remove("reveal");
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      const isSubtitle = el.matches("p");
+      const baseDelay = isSubtitle ? 180 : 40;
+      const step = isSubtitle ? 32 : 62;
+      el.innerHTML = text
+        .split(/\s+/)
+        .map((w, i) => `<span class="rv-word" style="transition-delay:${baseDelay + i * step}ms">${w}</span>`)
+        .join(" ");
+      el.classList.add("rv-words-group");
+    });
   }
 
   function initScrollReveals() {
+    initWordReveals();
+
+    // Track last scroll position so we know scroll direction
+    let lastScrollY = window.scrollY;
+
     const io = new IntersectionObserver((entries) => {
+      const currentScrollY = window.scrollY;
+      const scrollingUp = currentScrollY < lastScrollY;
+      lastScrollY = currentScrollY;
+
       entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
+        if (entry.isIntersecting) {
+          // Animate IN — element is entering the viewport
+          entry.target.classList.remove("rv-words-exiting");
+          entry.target.classList.add("is-visible");
+        } else if (scrollingUp) {
+          // Animate OUT — element has left the viewport while scrolling up
+          if (entry.target.classList.contains("rv-words-group")) {
+            // For word-reveal groups: add exiting class so words animate out
+            // in reverse stagger order, then remove is-visible
+            entry.target.classList.add("rv-words-exiting");
+            const delay = 80; // ms — small delay so exit transition has time to register
+            setTimeout(() => {
+              entry.target.classList.remove("is-visible");
+              setTimeout(() => entry.target.classList.remove("rv-words-exiting"), 600);
+            }, delay);
+          } else {
+            entry.target.classList.remove("is-visible");
+          }
+        }
       });
-    }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    }, { threshold: 0.02, rootMargin: "0px 0px -6% 0px" });
+
+    // Keep observing permanently — do NOT unobserve so scroll-up can retrigger
+    document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-watermark, .rv-words-group").forEach((el) => io.observe(el));
   }
 
   // Boot
@@ -1276,6 +1429,8 @@
   renderCampusSurfaces();
   renderArrivalKitHub();
   initScrollReveals();
+  initFloatingNavbar();
   initHeroParallax();
+  initMarqueeTouchPause();
   initSmoothScrollPhysics();
 })();

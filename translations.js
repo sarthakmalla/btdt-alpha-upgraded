@@ -626,12 +626,12 @@ const BTDT_I18N = {
     const initialLang = urlLang || savedLang || detectedLang;
     this.setLanguage(initialLang, false);
 
-    // 3. Floating corner welcoming prompt
-    if (!localStorage.getItem('btdt_lang_prompt_dismissed')) {
+    // 3. Floating corner welcoming prompt (only auto-pop for non-English locales so hero stays unobstructed)
+    if (initialLang !== 'en' && !localStorage.getItem('btdt_lang_prompt_dismissed')) {
       setTimeout(() => {
         const promptEl = document.getElementById('btdtLangFloatingPrompt');
         if (promptEl) promptEl.classList.remove('hidden');
-      }, 1400);
+      }, 1800);
     }
 
     this.renderLanguageList();
@@ -697,12 +697,17 @@ const BTDT_I18N = {
       if (trans) el.placeholder = trans;
     });
 
-    // Update kinetic animated hero headline
+    // Update kinetic animated hero headline (preserve initial DOM .hero-char sweep on English load)
     const heroH1 = document.getElementById('heroH1');
     if (heroH1) {
       const headlineText = this.t('hero.h1');
-      if (window.animateWordsIn) {
-        window.animateWordsIn(heroH1, headlineText, 95);
+      const hasChars = !!heroH1.querySelector('.hero-char');
+      if (this.currentLang === 'en' && hasChars && !save) {
+        // Keep the synchronized mount .hero-char spans untouched on initial load
+      } else if (window.animateCharsIn) {
+        window.animateCharsIn(heroH1, headlineText, 24, 180);
+      } else if (window.animateWordsIn) {
+        window.animateWordsIn(heroH1, headlineText, 65);
       } else {
         heroH1.textContent = headlineText;
       }
