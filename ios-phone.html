@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Crimson+Pro:wght@500;600;700&family=EB+Garamond:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./vendor/f7/framework7-bundle.min.css" />
   <link rel="stylesheet" href="./vendor/f7/framework7-icons.css" />
+  <link rel="stylesheet" href="./app-demo/app.css?v=20261201_2" />
   <style>
     :root {
       --f7-theme-color: #ff5a2e;
@@ -25,7 +26,14 @@
       --btdt-mono: 'JetBrains Mono', monospace;
     }
 
-    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      scrollbar-width: none;
+    }
+    *::-webkit-scrollbar { display: none; }
 
     html, body, #app {
       width: 100%;
@@ -433,7 +441,7 @@
       width: 68px;
       height: 68px;
       border-radius: 16px;
-      background: linear-gradient(155deg, #ff5a2e 0%, #c93b16 55%, #24130e 100%);
+      background: #000000;
       border: 0.75px solid rgba(255,255,255,0.34);
       display: flex;
       flex-direction: column;
@@ -582,9 +590,9 @@
     .ios .toolbar-bottom { padding-bottom: 20px !important; height: 78px !important; }
     .ios .toolbar-bottom ~ .page-content { padding-bottom: 86px !important; }
 
-    /* BTDT Native Apple iOS 18 Cupertino Dark Theme */
+    /* BTDT Native Apple iOS 18 + Altiq Obsidian/Crimzon Atmosphere */
     .btdt-app-page {
-      background: #000000 !important;
+      background: #141213 !important;
       color: #ffffff !important;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", -apple-system-subheadline, "Helvetica Neue", Arial, sans-serif !important;
       letter-spacing: -0.015em;
@@ -627,7 +635,10 @@
     .btdt-app-page .page-content {
       padding-left: 16px;
       padding-right: 16px;
-      background: #000000;
+      background:
+        radial-gradient(ellipse 90% 42% at 50% 0%, rgba(255, 90, 46, 0.16) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(20, 18, 19, 0.72) 0%, rgba(20, 18, 19, 0.94) 55%, #141213 100%),
+        url('./assets/altiq/images/mountain-far.png') center bottom/cover no-repeat #141213;
     }
 
     .btdt-h2 {
@@ -673,21 +684,54 @@
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.2);
     }
 
-    /* Apple Grouped Inset Cards */
+    /* Apple Grouped Inset Cards & Native iOS 18 Controls */
     .btdt-card {
-      border-radius: 14px;
-      border: 0.5px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      border: 0;
       background: #1c1c1e;
-      padding: 14px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      padding: 13px 16px;
+      box-shadow: none;
     }
     .btdt-card-accent {
-      border-radius: 16px;
-      border: 0.5px solid rgba(255, 255, 255, 0.15);
-      background: #1c1c1e;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      border-radius: 14px;
+      border: 0.5px solid rgba(255, 90, 46, 0.28);
+      background: linear-gradient(180deg, rgba(255, 90, 46, 0.1) 0%, #1c1c1e 100%);
+      box-shadow: none;
       padding: 16px;
       position: relative;
+    }
+    /* Native iOS UISwitch for all checkboxes inside the app */
+    .btdt-app-page input[type="checkbox"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 51px !important;
+      height: 31px !important;
+      border-radius: 999px;
+      background: rgba(120, 120, 128, 0.36);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+      flex-shrink: 0;
+      border: 0;
+      outline: none;
+    }
+    .btdt-app-page input[type="checkbox"]::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), 0 1px 1px rgba(0, 0, 0, 0.16);
+      transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .btdt-app-page input[type="checkbox"]:checked {
+      background: #30d158;
+    }
+    .btdt-app-page input[type="checkbox"]:checked::after {
+      transform: translateX(20px);
     }
     .btdt-pill {
       display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
@@ -735,10 +779,12 @@
     }
     .btdt-seg button.active { background: #636366; color: #ffffff; font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
 
-    /* BTDT Splash Screen */
+    /* BTDT Splash Screen (Altiq Mountain + Crimzon Ember Atmosphere) */
     .btdt-splash {
       position: fixed; inset: 0; z-index: 4000;
-      background: radial-gradient(circle at 50% 35%, rgba(255,90,46,0.28) 0%, #1e1614 46%, #141213 100%);
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 90, 46, 0.34) 0%, rgba(58, 26, 18, 0.52) 38%, rgba(20, 18, 19, 0.92) 72%, #141213 100%),
+        url('./assets/altiq/images/mountain-far.png') center bottom/cover no-repeat #141213;
       display: none; flex-direction: column; align-items: center; justify-content: center;
       color: #fff; text-align: center; padding: 32px; cursor: pointer;
     }
@@ -746,7 +792,7 @@
     @keyframes fadeSplash { from { opacity: 0.2; } to { opacity: 1; } }
     .btdt-splash-mark {
       width: 86px; height: 86px; border-radius: 22px;
-      background: linear-gradient(155deg, #ff5a2e 0%, #b83514 70%, #3a1a12 100%);
+      background: #000000;
       border: 1px solid rgba(255,255,255,0.3);
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 20px 55px rgba(255,90,46,0.45); margin-bottom: 18px;
@@ -840,17 +886,71 @@
     .id-scan-box.uploaded { border-style: solid; border-color: #4ade80; background: rgba(34, 197, 94, 0.1); }
     .btdt-sheet-backdrop {
       position: fixed; inset: 0; z-index: 8000;
-      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       display: none; align-items: flex-end;
+      animation: sheetFadeIn 0.24s cubic-bezier(0.32, 0.72, 0, 1);
     }
     .btdt-sheet-backdrop.visible { display: flex; }
     .btdt-sheet-card {
-      width: 100%; max-height: 82%; overflow-y: auto;
-      border-top-left-radius: 26px; border-top-right-radius: 26px;
-      border-top: 1px solid rgba(255,255,255,0.2);
-      background: #141213; padding: 16px 16px 32px;
+      width: 100%; max-height: 84%; overflow-y: auto;
+      overscroll-behavior-y: contain;
+      border-top-left-radius: 28px; border-top-right-radius: 28px;
+      border-top: 0.5px solid rgba(255,255,255,0.22);
+      background: #181516; padding: 14px 16px 34px;
       color: #fff; font-family: var(--btdt-body);
+      box-shadow: 0 -12px 40px rgba(0,0,0,0.65);
+      animation: sheetSlideUp 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+      will-change: transform;
     }
+    @keyframes sheetFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sheetSlideUp { from { transform: translate3d(0, 100%, 0); } to { transform: translate3d(0, 0, 0); } }
+
+    /* Native iOS Tactile Spring Press & Momentum */
+    .page-content {
+      overscroll-behavior-y: contain;
+      scroll-behavior: smooth;
+    }
+    .btdt-card, .btdt-card-accent, .ls-notif-card {
+      transition: transform 0.16s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.16s ease;
+    }
+    .btdt-card[onclick]:active, .btdt-card-accent[onclick]:active, .ls-notif-card:active {
+      transform: scale(0.975);
+      opacity: 0.88;
+    }
+    .btdt-app-page .toolbar-bottom .tab-link {
+      transition: transform 0.14s cubic-bezier(0.32, 0.72, 0, 1), color 0.16s ease;
+    }
+    .btdt-app-page .toolbar-bottom .tab-link:active {
+      transform: scale(0.9);
+    }
+
+    /* Native iOS Dark Keyboard */
+    .ios-kb {
+      background: #1c1c1e;
+      border-top: 0.5px solid rgba(255,255,255,0.12);
+      padding: 8px 4px 10px;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      user-select: none;
+      animation: sheetSlideUp 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .ios-kb.open { display: flex; }
+    .ios-kb-row { display: flex; justify-content: center; gap: 5px; }
+    .ios-key {
+      height: 38px; min-width: 28px; flex: 1; max-width: 34px;
+      border-radius: 6px; border: 0;
+      background: #48484a; color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      font-size: 16px; font-weight: 400;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.45);
+      cursor: pointer;
+    }
+    .ios-key:active { background: #636366; transform: scale(0.95); }
+    .ios-key.fn { background: #2c2c2e; max-width: 44px; font-size: 13px; font-weight: 500; }
+    .ios-key.space { max-width: 170px; flex: 4; font-size: 13px; color: rgba(255,255,255,0.75); }
+    .ios-key.send { background: #ff5a2e; max-width: 68px; flex: 1.6; font-size: 13px; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -891,7 +991,7 @@
 
     <div style="width:100%;display:flex;flex-direction:column;gap:14px;">
       <div class="ls-notif-card" onclick="unlockAndLaunchBtdt(event)">
-        <div style="width:40px;height:40px;border-radius:11px;background:linear-gradient(155deg,#ff5a2e 0%,#b83514 75%,#3a1a12 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:0.75px solid rgba(255,255,255,0.3);">
+        <div style="width:40px;height:40px;border-radius:11px;background:#000000;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:0.75px solid rgba(255,255,255,0.3);">
           <svg width="22" height="18" viewBox="0 0 42 34" fill="none"><path d="M2 7 C2 4.8 3.8 3 6 3 H36 C38.2 3 40 4.8 40 7 V12 C37.8 12 36 13.8 36 16 C36 18.2 37.8 20 40 20 V27 C40 29.2 38.2 31 36 31 H6 C3.8 31 2 29.2 2 27 V20 C4.2 20 6 18.2 6 16 C6 13.8 4.2 12 2 12 Z" fill="#ffffff"/><line x1="25" y1="5" x2="25" y2="29" stroke="#141213" stroke-width="1.6" stroke-dasharray="2.5 2.5" opacity="0.35"/><path d="M10 16.5 L14 20.5 L21 12" stroke="#141213" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31.5" cy="16.5" r="2.8" fill="#ff5a2e"/></svg>
         </div>
         <div style="flex:1;min-width:0;">
@@ -1011,7 +1111,7 @@
 
   <!-- Active App Shell -->
   <div id="activeAppShell" class="active-app-shell">
-    <div id="app" class="framework7-root"><div class="view view-main" id="mainView"></div></div>
+    <div id="btdtAppRoot" class="btdt-app" style="width:100%;height:100%;"></div>
   </div>
 
   <!-- Dark Modal Bottom Sheet -->
@@ -1024,6 +1124,14 @@
 
   <script src="./vendor/f7/framework7-bundle.min.js"></script>
   <script src="./peers-data.js?v=20261126af"></script>
+  <script src="./translations.js?v=20261201_5"></script>
+  <script src="./app-demo/mock-backend.js?v=20261201_5"></script>
+  <script src="./app-demo/screens.js?v=20261201_5"></script>
+  <script>
+    if (window.BTDTAppUI && document.getElementById('btdtAppRoot')) {
+      window.BTDTAppUI.mount(document.getElementById('btdtAppRoot'));
+    }
+  </script>
   <script>
     (function () {
       const S = window.BTDT_SEED;
@@ -1035,6 +1143,8 @@
         authMode: "signup",
         role: "student",
         studentTab: "home",
+        chatInboxOpen: true,
+        peerFilter: "all",
         mentorTab: "queue",
         homeIso: "IN",
         uniId: "tum",
@@ -1282,7 +1392,8 @@
         btdtSplash.classList.remove("visible");
         activeAppShell.classList.add("visible");
         setChromeTone(lightStatusBar);
-        document.getElementById("mainView").innerHTML = html.replace('<div class="page"', '<div class="page page-current"');
+        const mv = document.getElementById("mainView");
+        if (mv) mv.innerHTML = html.replace('<div class="page"', '<div class="page page-current"');
         syncParentInspector();
       }
 
@@ -1602,6 +1713,32 @@
 
       window.stateJumpChat = function (peerId) { state.activePeerId = peerId; state.studentTab = "chat"; renderBtdtCurrentStage(); };
 
+      
+      window.openChatThread = function (peerId) {
+        state.activePeerId = peerId;
+        state.chatInboxOpen = false;
+        state.studentTab = "chat";
+        renderBtdtCurrentStage();
+      };
+      window.backToChatInbox = function () {
+        state.chatInboxOpen = true;
+        renderBtdtCurrentStage();
+      };
+      window.setPeerFilter = function (f) {
+        state.peerFilter = f;
+        renderBtdtCurrentStage();
+      };
+      window.toggleIosKeyboard = function (open) {
+        const kb = document.getElementById("iosChatKeyboard");
+        if (kb) kb.classList.toggle("open", open);
+      };
+      window.kbType = function (ch) {
+        const inp = document.getElementById("f7ChatInput");
+        if (!inp) return;
+        if (ch === "BACK") inp.value = inp.value.slice(0, -1);
+        else inp.value += ch;
+      };
+
       window.openBookingSheet = function (peerId) {
         const dp = S.peers.find((p) => p.id === peerId) || getRoutePeers()[0];
         openSheet(`
@@ -1841,7 +1978,7 @@
                 ${isSignUp ? `<div><label class="btdt-mono" style="color:rgba(255,255,255,0.55);">FULL NAME</label><input id="f7AuthName" class="btdt-input" type="text" value="${state.userName}" required /></div>` : ""}
                 <div><label class="btdt-mono" style="color:rgba(255,255,255,0.55);">EMAIL ADDRESS</label><input id="f7AuthEmail" class="btdt-input" type="email" value="${state.userEmail}" required /></div>
                 <div><label class="btdt-mono" style="color:rgba(255,255,255,0.55);">PASSWORD</label><input class="btdt-input" type="password" value="••••••••••" required /></div>
-                <button type="submit" class="btdt-btn-fill" style="margin-top:4px;">${isSignUp ? "Sign Up & Choose Role →" : "Log In →"}</button>
+                <button type="button" onclick="submitAuthStep(event)" class="btdt-btn-fill" style="margin-top:4px;">${isSignUp ? "Sign Up & Choose Role →" : "Log In →"}</button>
                 <button type="button" class="btdt-btn-outline" onclick="submitAuthStep()"><i class="f7-icons" style="font-size:15px;margin-right:5px;">logo_apple</i> Continue with Apple</button>
               </form>
             </div>
@@ -2053,6 +2190,34 @@
               `;}).join("")}
             </div>
           `;
+        } else if (tab === "chat" && state.chatInboxOpen) {
+          const threads = routePeers.slice(0, 4);
+          bodyHtml = `
+            <div style="display:flex;flex-direction:column;gap:8px;padding-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span style="font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#fff;">Messages</span>
+                <span class="btdt-mono" style="color:#ff5a2e;">${threads.length} ACTIVE</span>
+              </div>
+              ${threads.map((tp, idx) => `
+                <div class="btdt-card" onclick="openChatThread('${tp.id}')" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+                  <div style="position:relative;flex-shrink:0;">
+                    <img src="${tp.avatar}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;" />
+                    ${idx === 0 ? `<span style="position:absolute;top:0;right:0;width:10px;height:10px;border-radius:50%;background:#ff5a2e;border:2px solid #1c1c1e;"></span>` : ""}
+                  </div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-size:15px;font-weight:600;color:#fff;">${tp.name}</span>
+                      <span style="font-size:11px;color:rgba(255,255,255,0.45);">${idx === 0 ? "9:41 AM" : idx === 1 ? "Yesterday" : "Mon"}</span>
+                    </div>
+                    <div style="font-size:13px;color:rgba(255,255,255,0.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">
+                      ${idx === 0 ? "Checked your transcript scan — looks good!" : idx === 1 ? "Here is the blocked account & visa checklist." : "Happy to help with " + u.shortName + " housing."}
+                    </div>
+                  </div>
+                  <i class="f7-icons" style="font-size:14px;color:rgba(255,255,255,0.28);">chevron_right</i>
+                </div>
+              `).join("")}
+            </div>
+          `;
         } else if (tab === "chat") {
           bodyHtml = `
             <div style="display:flex;flex-direction:column;gap:10px;padding-top:10px;">
@@ -2114,10 +2279,28 @@
               <!-- Apple iMessage Input Row -->
               <div style="display:flex;align-items:center;gap:8px;padding-top:2px;">
                 <button type="button" style="width:34px;height:34px;border-radius:50%;background:#2c2c2e;border:0.5px solid rgba(255,255,255,0.18);color:#fff;font-size:20px;font-weight:300;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">+</button>
-                <input id="f7ChatInput" class="btdt-input" style="margin-top:0;flex:1;border-radius:20px;padding:9px 14px;" type="text" oninput="onChatInputLive(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatReply();}" placeholder="iMessage · ${activePeer.name.split(" ")[0]}..." />
+                <input id="f7ChatInput" onfocus="toggleIosKeyboard(true)" onclick="toggleIosKeyboard(true)" class="btdt-input" style="margin-top:0;flex:1;border-radius:20px;padding:9px 14px;" type="text" oninput="onChatInputLive(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatReply();}" placeholder="iMessage · ${activePeer.name.split(" ")[0]}..." />
                 <button class="btdt-btn-fill" style="width:34px;height:34px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;flex-shrink:0;" onclick="sendChatReply()">
                   <i class="f7-icons" style="font-size:15px;color:#fff;">arrow_up</i>
                 </button>
+              </div>
+              <div id="iosChatKeyboard" class="ios-kb" style="margin-top:8px;border-radius:12px;">
+                <div class="ios-kb-row">
+                  ${["q","w","e","r","t","y","u","i","o","p"].map(k => `<button type="button" class="ios-key" onclick="kbType('${k}')">${k}</button>`).join("")}
+                </div>
+                <div class="ios-kb-row" style="padding:0 12px;">
+                  ${["a","s","d","f","g","h","j","k","l"].map(k => `<button type="button" class="ios-key" onclick="kbType('${k}')">${k}</button>`).join("")}
+                </div>
+                <div class="ios-kb-row">
+                  <button type="button" class="ios-key fn" onclick="toggleIosKeyboard(false)">↓</button>
+                  ${["z","x","c","v","b","n","m"].map(k => `<button type="button" class="ios-key" onclick="kbType('${k}')">${k}</button>`).join("")}
+                  <button type="button" class="ios-key fn" onclick="kbType('BACK')">⌫</button>
+                </div>
+                <div class="ios-kb-row">
+                  <button type="button" class="ios-key fn" onclick="backToChatInbox()">Inbox</button>
+                  <button type="button" class="ios-key space" onclick="kbType(' ')">space</button>
+                  <button type="button" class="ios-key send" onclick="sendChatReply()">Send</button>
+                </div>
               </div>
             </div>
           `;
@@ -2154,7 +2337,7 @@
           bodyHtml = `
             <div style="display:flex;flex-direction:column;gap:12px;padding-top:12px;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span class="btdt-mono" style="color:#ff5a2e;">APPLE WALLET BOARDING PASSES</span>
+                <span class="btdt-mono" style="color:#ff5a2e;">APPLE WALLET MY SESSIONS & BOOKINGS</span>
                 <button onclick="openBookingSheet('${quickMatch.id}')" style="background:none;border:0;color:#fff;font-family:var(--btdt-mono);font-size:11px;text-decoration:underline;cursor:pointer;">+ New Pass</button>
               </div>
 
@@ -2203,7 +2386,7 @@
           `;
         }
 
-        const tabs = [["home", "house_fill", "Home"], ["peers", "person_2_fill", "Peers"], ["chat", "chat_bubble_2_fill", "Chat"], ["kit", "briefcase_fill", "Kit"], ["passes", "ticket_fill", "Passes"]];
+        const tabs = [["home", "house_fill", "Home"], ["peers", "person_2_fill", "Peers"], ["chat", "chat_bubble_2_fill", "Chat"], ["kit", "briefcase_fill", "Kit"], ["passes", "calendar", "Sessions"]];
         setPageHtml(`
           <div class="page btdt-app-page" data-name="student-app">
             <div class="navbar">
@@ -2214,12 +2397,7 @@
                     <i class="f7-icons" style="font-size:15px;">chevron_left</i>Home
                   </a>
                 </div>
-                <div class="title" style="margin:0 auto;">
-                  <div class="ios-role-pill">
-                    <button class="active">Student</button>
-                    <button onclick="switchToMentorWorkspace()">Mentor</button>
-                  </div>
-                </div>
+                <div class="title" style="margin:0 auto;">BTDT</div>
                 <div class="right">
                   <a class="link" onclick="btdtBack('student_onboard')" style="color:rgba(255,255,255,0.65);font-size:12px;">Route</a>
                 </div>
@@ -2352,12 +2530,7 @@
                     <i class="f7-icons" style="font-size:15px;">chevron_left</i>Home
                   </a>
                 </div>
-                <div class="title" style="margin:0 auto;">
-                  <div class="ios-role-pill">
-                    <button onclick="switchToStudentWorkspace()">Student</button>
-                    <button class="active">Mentor</button>
-                  </div>
-                </div>
+                <div class="title" style="margin:0 auto;">BTDT Mentor</div>
                 <div class="right">
                   <a class="link" onclick="btdtBack('mentor_verify')" style="color:rgba(255,255,255,0.65);font-size:12px;">Verify</a>
                 </div>
