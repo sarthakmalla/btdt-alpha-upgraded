@@ -174,17 +174,17 @@
       const totalMentors = uniPeers.length > 0 ? uniPeers.length * 9 + (idx % 7) : 18 + (idx % 11);
       const onlineMentors = Math.max(2, Math.floor(totalMentors / 4));
       const logoGlow = (u.id === "unibo")
-        ? "drop-shadow-[0_0_14px_rgba(255,90,46,0.68)] brightness-125"
-        : "drop-shadow-[0_0_9px_rgba(255,90,46,0.38)]";
+        ? "brightness-125"
+        : "";
       return `
       <div onclick="if(!window.getSelection()?.toString()) openDirectoryForUni('${safeName}')" class="uni-marquee-item relative inline-flex items-center gap-3.5 px-5 py-2 shrink-0 group cursor-pointer opacity-90 hover:opacity-100">
         <div class="uni-hover-pill absolute -top-8 left-1/2 whitespace-nowrap px-2.5 py-1 rounded-full bg-[#1b191a]/95 border border-crimzon/45 shadow-xl flex items-center gap-2 z-40">
           <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>
           <span class="font-mono text-[10px] text-white font-medium">${totalMentors} mentors · <span class="text-[#4ade80]">${onlineMentors} online</span></span>
         </div>
-        <img src="./media/unis-web/${u.id}.${ext}" alt="${u.shortName} emblem" class="h-11 w-auto max-w-[54px] object-contain shrink-0 ${logoGlow}" />
-        <div class="flex flex-col text-left drop-shadow-[0_0_12px_rgba(255,90,46,0.28)]">
-          <span class="text-[14px] font-medium text-white/95 group-hover:text-white whitespace-nowrap leading-tight transition-colors" style="text-shadow: 0 0 16px rgba(255, 90, 46, 0.32);">${u.name}</span>
+        <img src="./media/unis-web/${u.id}.${ext}" alt="${u.shortName} emblem" class="h-11 w-auto max-w-[54px] object-contain shrink-0 ${logoGlow}" loading="lazy" />
+        <div class="flex flex-col text-left">
+          <span class="text-[14px] font-medium text-white/95 group-hover:text-white whitespace-nowrap leading-tight transition-colors">${u.name}</span>
           <span class="text-[10px] font-mono text-white/55 uppercase tracking-wider whitespace-nowrap mt-0.5">${u.city} · ${u.country}</span>
         </div>
       </div>
@@ -1456,10 +1456,10 @@
           [brand, h1].forEach((el) => {
             if (!el) return;
             const html = el.innerHTML;
-            el.innerHTML = "";
-            void el.offsetWidth;
             el.innerHTML = html;
             el.querySelectorAll(".hero-char").forEach((c, idx) => {
+              c.style.animation = "none";
+              c.style.animation = "";
               c.style.animationDelay = `${Math.min(idx * 9, 260)}ms`;
               c.style.animationDuration = "0.45s";
             });
