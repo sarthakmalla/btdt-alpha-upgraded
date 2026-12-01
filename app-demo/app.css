@@ -1,0 +1,405 @@
+/* BTDT Native iOS Clone - Scoped under .btdt-app */
+.btdt-app {
+  --obsidian: #141213;
+  --card-surface: #1c1c1e;
+  --crimzon: #ff5a2e;
+  --crimzon-deep: #3a1a12;
+  --green: #34c759;
+  --red: #ff3b30;
+  --blue: #0a84ff;
+  --orange: #ff9f0a;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-tertiary: rgba(255, 255, 255, 0.35);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", sans-serif;
+  --font-rounded: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  position: relative;
+  width: 390px;
+  height: 844px;
+  background: var(--obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btdt-app * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* AltiqBackground */
+.btdt-app .altiq-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--obsidian);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btdt-app .altiq-mountain {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  object-fit: cover;
+  object-position: bottom center;
+}
+
+.btdt-app .altiq-mountain.far { height: 65%; opacity: 0.32; }
+.btdt-app .altiq-mountain.mid { height: 52%; opacity: 0.42; }
+.btdt-app .altiq-mountain.fg  { height: 40%; opacity: 0.55; }
+
+.btdt-app .altiq-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 90, 46, 0.24) 20px, rgba(58, 26, 18, 0.22) 220px, transparent 420px);
+}
+
+.btdt-app .altiq-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 18, 19, 0.45) 0%, rgba(20, 18, 19, 0.86) 100%);
+}
+
+/* Status Bar & Home Indicator */
+.btdt-app .ios-status-bar {
+  position: relative;
+  z-index: 30;
+  height: 54px;
+  padding: 14px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.btdt-app .ios-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btdt-app .ios-home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 134px;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* Main Viewport */
+.btdt-app .app-viewport {
+  position: relative;
+  z-index: 10;
+  height: calc(844px - 54px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.btdt-app .scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+.btdt-app .scroll-area::-webkit-scrollbar { display: none; }
+
+/* Navigation Bar */
+.btdt-app .btdt-nav-bar {
+  height: 44px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.btdt-app .btdt-nav-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.btdt-app .btdt-nav-btn {
+  background: none;
+  border: none;
+  color: var(--crimzon);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+/* Logo Mark */
+.btdt-app .logo-mark {
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+/* Floating Glass Capsule Tab Bar */
+.btdt-app .btdt-btdt-tab-dock-wrap {
+  position: absolute;
+  bottom: 22px;
+  left: 18px;
+  right: 18px;
+  z-index: 40;
+}
+
+.btdt-app .btdt-tab-dock {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  background: rgba(28, 28, 30, 0.96);
+  border: 0.8px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(20px);
+}
+
+.btdt-app .btdt-tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 0;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btdt-app .btdt-tab-item:active { transform: scale(0.95); }
+.btdt-app .btdt-tab-item.active {
+  color: var(--crimzon);
+  background: rgba(255, 90, 46, 0.18);
+}
+
+.btdt-app .btdt-tab-label {
+  font-size: 10px;
+  font-weight: 500;
+}
+.btdt-app .btdt-tab-item.active .btdt-tab-label { font-weight: 600; }
+
+.btdt-app .btdt-tab-badge-dot {
+  position: absolute;
+  top: 4px;
+  right: calc(50% - 12px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--crimzon);
+}
+
+/* Cards & Inputs */
+.btdt-app .card {
+  background: var(--card-surface);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.btdt-app .btdt-card-hero {
+  background: linear-gradient(135deg, rgba(255, 90, 46, 0.24) 0%, rgba(58, 26, 18, 0.48) 50%, var(--card-surface) 100%);
+  border: 1px solid rgba(255, 90, 46, 0.32);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.btdt-app .capsule-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  background: rgba(28, 28, 30, 0.9);
+  border: 0.9px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+.btdt-app .capsule-input input,
+.btdt-app .capsule-input select,
+.btdt-app .field-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 15px;
+  font-family: var(--font-sans);
+  width: 100%;
+}
+
+.btdt-app .capsule-input input::placeholder,
+.btdt-app .field-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.btdt-app .btn-primary {
+  width: 100%;
+  padding: 15px;
+  border-radius: 9999px;
+  border: none;
+  background: var(--crimzon);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(255, 90, 46, 0.32);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.btdt-app .btn-primary:active { transform: scale(0.98); opacity: 0.9; }
+
+.btdt-app .btn-secondary {
+  width: 100%;
+  padding: 12px;
+  border-radius: 9999px;
+  border: 0.9px solid rgba(255, 255, 255, 0.14);
+  background: rgba(28, 28, 30, 0.9);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.btdt-app .pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+/* Segmented Control */
+.btdt-app .segmented {
+  display: flex;
+  background: rgba(118, 118, 128, 0.24);
+  border-radius: 9px;
+  padding: 2px;
+}
+
+.btdt-app .segmented button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.btdt-app .segmented button.active {
+  background: #636366;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Sheets & Alerts */
+.btdt-app .btdt-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  animation: btdtFadeIn 0.2s ease;
+}
+
+.btdt-app .btdt-sheet-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  margin: 0;
+  background: var(--obsidian);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  max-height: 92%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  animation: btdtSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btdt-app .btdt-sheet-panel.medium { height: 55%; }
+.btdt-app .btdt-sheet-panel.large { height: 90%; }
+
+.btdt-app .alert-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.btdt-app .alert-box {
+  width: 270px;
+  background: rgba(30, 30, 30, 0.96);
+  backdrop-filter: blur(25px);
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+  border: 0.5px solid rgba(255, 255, 255, 0.15);
+}
+
+.btdt-app .alert-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.15);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+@keyframes btdtFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes btdtSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
