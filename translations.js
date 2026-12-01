@@ -140,7 +140,7 @@ const BTDT_TRANSLATIONS = {
     "nav.enrollUni": "+ Enroll Uni",
     "nav.activeCampuses": "Active Campuses (30)",
     "nav.langTitle": "Language",
-    "hero.kicker": "Introducing BTDT",
+    "hero.kicker": "Introducing Been There, Done That",
     "hero.h1": "Find your student buddy before you move abroad",
     "hero.sub": "Get honest 1-on-1 answers on housing, paperwork, and campus life from verified seniors who speak your language.",
     "hero.btnMatch": "Find Your Campus Buddy",
@@ -680,6 +680,8 @@ const BTDT_I18N = {
     this.currentLang = langCode;
     if (save) {
       localStorage.setItem('btdt_user_lang', langCode);
+      window.location.reload();
+      return;
     }
     document.documentElement.lang = langCode;
 
@@ -725,6 +727,7 @@ const BTDT_I18N = {
     if (promptKeepBtn) promptKeepBtn.textContent = this.t('lang.keepEn');
 
     // Update active badges and indicators
+    this.translateWholePage(langCode);
     this.updateLanguageUI();
     this.closeModal();
 
@@ -745,14 +748,12 @@ const BTDT_I18N = {
     // Update floating corner pill
     const pillLabel = document.getElementById('btdtCurrentLangLabel');
     if (pillLabel) {
-      pillLabel.innerHTML = `${currentObj.flag} ${currentObj.native || currentObj.name}`;
+      pillLabel.textContent = `${currentObj.native || currentObj.name}`;
     }
 
     // Update header nav button
     const navCode = document.getElementById('navLangName');
-    const navFlag = document.getElementById('navLangFlag');
-    if (navCode) navCode.textContent = currentObj.code.toUpperCase();
-    if (navFlag) navFlag.textContent = currentObj.flag;
+    if (navCode) navCode.textContent = currentObj.native || currentObj.name;
 
     // Highlight selected language in modal
     document.querySelectorAll('[data-lang-choice]').forEach((btn) => {
@@ -804,7 +805,6 @@ const BTDT_I18N = {
       allGrid.innerHTML = BTDT_ALL_LANGUAGES.map((l) => `
         <button onclick="BTDT_I18N.setLanguage('${l.code}')" data-lang-choice="${l.code}" data-lang-search="${l.name.toLowerCase()} ${l.native.toLowerCase()} ${l.code.toLowerCase()}" class="notranslate p-2.5 rounded-[10px] border border-white/10 hover:border-crimzon/60 bg-white/[0.03] hover:bg-white/[0.08] transition-all flex items-center justify-between text-left group">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-xl shrink-0">${l.flag}</span>
             <div class="min-w-0">
               <p class="text-[13px] text-white font-medium truncate leading-tight">${l.native}</p>
               <p class="text-[10.5px] text-white/50 truncate font-mono mt-0.5">${l.name}</p>
@@ -845,3 +845,208 @@ if (typeof document !== 'undefined') {
     BTDT_I18N.init();
   }
 }
+
+// App Demo Translations (synced with site language switcher)
+window.BTDT_APP_I18N = {
+  en: {
+    'app.splash.title': 'Find your student buddy before you move abroad.',
+    'app.splash.subtitle': 'Real seniors from your home country already at campus.',
+    'app.auth.login': 'Log in',
+    'app.auth.signup': 'Sign up',
+    'app.auth.welcome': 'Welcome back!',
+    'app.auth.welcomeSub': 'Log in and pick up your move right where you left off.',
+    'app.tab.home': 'Home',
+    'app.tab.mentors': 'Mentors',
+    'app.tab.chat': 'Chat',
+    'app.tab.kit': 'Kit',
+    'app.tab.sessions': 'Sessions',
+    'app.home.quickFacts': 'Quick Facts',
+    'app.home.recentActivity': 'Recent Mentor Activity',
+    'app.home.openChat': 'Open Chat'
+  },
+  de: {
+    'app.splash.title': 'Finde deinen Study-Buddy vor dem Umzug.',
+    'app.splash.subtitle': 'Echte Studierende aus deinem Heimatland am Campus.',
+    'app.auth.login': 'Anmelden',
+    'app.auth.signup': 'Registrieren',
+    'app.auth.welcome': 'Willkommen zurück!',
+    'app.auth.welcomeSub': 'Melde dich an und mach genau dort weiter, wo du aufgehört hast.',
+    'app.tab.home': 'Start',
+    'app.tab.mentors': 'Mentoren',
+    'app.tab.chat': 'Chat',
+    'app.tab.kit': 'Kit',
+    'app.tab.sessions': 'Termine',
+    'app.home.quickFacts': 'Kurze Fakten',
+    'app.home.recentActivity': 'Letzte Mentor-Aktivität',
+    'app.home.openChat': 'Chat öffnen'
+  },
+  hi: {
+    'app.splash.title': 'विदेश जाने से पहले अपना स्टूडेंट बडी खोजें।',
+    'app.splash.subtitle': 'आपके अपने देश के सीनियर्स जो पहले से कैंपस में हैं।',
+    'app.auth.login': 'लॉग इन करें',
+    'app.auth.signup': 'साइन अप करें',
+    'app.auth.welcome': 'वापसी पर स्वागत है!',
+    'app.auth.welcomeSub': 'लॉग इन करें और अपनी तैयारी वहीं से जारी रखें।',
+    'app.tab.home': 'होम',
+    'app.tab.mentors': 'मेंटर्स',
+    'app.tab.chat': 'चैट',
+    'app.tab.kit': 'किट',
+    'app.tab.sessions': 'सत्र',
+    'app.home.askSenior': 'सीनियर से पूछें',
+    'app.home.mySessions': 'मेरे सत्र',
+    'app.home.nextMilestone': 'अगला पड़ाव',
+    'app.home.bookCall': '15-मिनट मेंटर कॉल बुक करें →',
+    'app.home.quickFacts': 'त्वरित तथ्य',
+    'app.home.recentActivity': 'हाल की मेंटर गतिविधि',
+    'app.home.openChat': 'चैट खोलें',
+    'app.home.safeChat': 'सुरक्षित सेफ-चैट',
+    'app.home.safeChatDesc': 'फ़ोन नंबर, ईमेल और बाहरी लिंक अपने-आप ब्लॉक हो जाते हैं।',
+    'app.peers.title': 'मेंटर्स',
+    'app.peers.message': 'संदेश',
+    'app.peers.book': 'सत्र बुक करें',
+    'app.chat.title': 'संदेश',
+    'app.kit.title': 'रिलोकेशन किट',
+    'app.sessions.title': 'सत्र',
+    'app.sessions.upcoming': 'आगामी और सक्रिय',
+    'app.profile.done': 'हो गया',
+    'app.profile.signOut': 'साइन आउट'
+  }
+};
+
+// Whole-page phrase translator for sections without explicit data-i18n attributes
+const BTDT_PAGE_PHRASES = {
+  hi: {
+    "Features": "विशेषताएँ",
+    "Peers": "सीनियर्स",
+    "Our Story": "हमारी कहानी",
+    "Pricing": "मूल्य",
+    "FAQ": "सवाल-जवाब",
+    "Campuses": "कैंपस",
+    "Join Mentor": "मेंटर बनें",
+    "App Demo": "ऐप डेमो",
+    "Honest 1-on-1 answers on housing, paperwork & campus life from verified seniors who speak your language": "आपकी भाषा बोलने वाले सत्यापित सीनियर्स से आवास, दस्तावेज़ और कैंपस जीवन पर ईमानदार 1-ऑन-1 उत्तर",
+    "Find Your Campus Buddy →": "अपना कैंपस बडी खोजें →",
+    "Interactive App Demo": "इंटरैक्टिव ऐप डेमो",
+    "Global Universities": "वैश्विक विश्वविद्यालय",
+    "Verified Peer Tracks": "सत्यापित पीयर ट्रैक",
+    "Discover More ↓": "और जानें ↓",
+    "Trusted by incoming students across 30 global universities": "30 वैश्विक विश्वविद्यालयों के नए छात्रों का भरोसा",
+    "Fixed Transparent Tiers": "निश्चित पारदर्शी शुल्क",
+    "Verified Reply Window": "सत्यापित उत्तर समय",
+    "Home Countries & Languages": "मूल देश और भाषाएँ",
+    "Built for clarity": "स्पष्टता के लिए निर्मित",
+    "Built for real answers before you fly": "उड़ान भरने से पहले वास्तविक उत्तरों के लिए",
+    "Housing reality, paperwork walkthroughs, and local Week-1 setup straight from seniors who moved from your home country first.": "सीधे उन सीनियर्स से आवास की वास्तविकता, कागज़ी प्रक्रिया और पहले सप्ताह की तैयारी जो आपसे पहले आपके देश से आए।",
+    "Founder's Note · Why BTDT Exists": "संस्थापक का संदेश · BTDT क्यों है",
+    "Built By Students Who Moved First": "पहले आने वाले छात्रों द्वारा निर्मित",
+    "“Your acceptance letter should feel like pure pride — not staring at your ceiling at 2 AM wondering who to trust before you fly. We’re building BTDT so you always have one honest senior from home waiting on the other side.”": "“आपका प्रवेश पत्र गर्व का पल होना चाहिए — रात 2 बजे छत को घूरते हुए यह सोचने का नहीं कि उड़ान से पहले किस पर भरोसा करें। हम BTDT बना रहे हैं ताकि दूसरी तरफ आपके देश का एक ईमानदार सीनियर हमेशा आपका इंतजार कर रहा हो।”",
+    "Read Our Story →": "हमारी कहानी पढ़ें →",
+    "Route-Specific Clarity": "रूट-विशिष्ट स्पष्टता",
+    "Aura & Unfiltered Reviews": "ऑरा और निष्पक्ष समीक्षाएँ",
+    "Transparent Fixed Tiers": "पारदर्शी निश्चित शुल्क",
+    "Protected Safe-Chat & iOS Demo": "सुरक्षित सेफ-चैट और iOS डेमो",
+    "Find Your Match": "अपना मैच खोजें",
+    "Search your exact route": "अपना सटीक रूट खोजें",
+    "Browse Full Directory": "पूरी डायरेक्टरी देखें",
+    "Suggest Matches →": "मैच सुझाएँ →",
+    "How it works": "यह कैसे काम करता है",
+    "From admission to arrival week": "प्रवेश से लेकर आगमन सप्ताह तक",
+    "Pick Your Countryman": "अपने देश का सीनियर चुनें",
+    "Real Student Voices": "छात्रों के वास्तविक अनुभव",
+    "Transparent Tiers": "पारदर्शी मूल्य",
+    "Pay once per session, zero agency commission": "प्रति सत्र एक बार भुगतान, शून्य एजेंट कमीशन",
+    "Land with clarity": "स्पष्टता के साथ पहुँचें",
+    "Get launch updates and early access when BTDT goes live at your destination campus.": "जब BTDT आपके कैंपस में लाइव हो तो लॉन्च अपडेट और अर्ली एक्सेस प्राप्त करें।",
+    "Get Launch Updates": "लॉन्च अपडेट प्राप्त करें",
+    "Browse 840+ Peers →": "840+ सीनियर्स देखें →"
+  },
+  de: {
+    "Features": "Funktionen",
+    "Peers": "Mentoren",
+    "Our Story": "Unsere Story",
+    "Pricing": "Preise",
+    "FAQ": "FAQ",
+    "Campuses": "Campuses",
+    "Join Mentor": "Mentor werden",
+    "App Demo": "App-Demo",
+    "Honest 1-on-1 answers on housing, paperwork & campus life from verified seniors who speak your language": "Ehrliche 1-zu-1-Antworten zu Wohnung, Papierkram & Campusleben von verifizierten Studierenden in deiner Sprache",
+    "Find Your Campus Buddy →": "Campus-Buddy finden →",
+    "Interactive App Demo": "Interaktive App-Demo",
+    "Global Universities": "Globale Universitäten",
+    "Verified Peer Tracks": "Verifizierte Peer-Tracks",
+    "Discover More ↓": "Mehr entdecken ↓",
+    "Trusted by incoming students across 30 global universities": "Vertraut von Studierenden an 30 weltweiten Universitäten",
+    "Built for clarity": "Für Klarheit gebaut",
+    "Built for real answers before you fly": "Echte Antworten vor deinem Abflug",
+    "Housing reality, paperwork walkthroughs, and local Week-1 setup straight from seniors who moved from your home country first.": "Wohnungsrealität, Behördengänge und Woche-1-Setup direkt von Studierenden aus deinem Heimatland.",
+    "Founder's Note · Why BTDT Exists": "Notiz des Gründers · Warum es BTDT gibt",
+    "Read Our Story →": "Unsere Story lesen →",
+    "Find Your Match": "Finde deinen Match",
+    "Search your exact route": "Suche deine genaue Route",
+    "Browse Full Directory": "Alle Mentoren ansehen",
+    "Suggest Matches →": "Matches vorschlagen →",
+    "How it works": "So funktioniert's",
+    "From admission to arrival week": "Von der Zulassung bis zur Ankunftswoche",
+    "Land with clarity": "Sicher & klar ankommen",
+    "Get launch updates and early access when BTDT goes live at your destination campus.": "Erhalte Launch-Updates, sobald BTDT an deinem Campus startet.",
+    "Get Launch Updates": "Launch-Updates erhalten",
+    "Browse 840+ Peers →": "840+ Mentoren ansehen →"
+  }
+};
+
+BTDT_I18N.translateWholePage = async function (langCode) {
+  const dict = BTDT_PAGE_PHRASES[langCode] || {};
+  const cacheKey = `btdt_gtx_cache_${langCode}`;
+  let gtxCache = {};
+  try { gtxCache = JSON.parse(localStorage.getItem(cacheKey) || '{}'); } catch (e) {}
+
+  const selectors = 'header a, header button span, main h1, main h2, main h3, main p, main blockquote, main button span, main label, footer h2, footer p, footer button, footer a';
+  const missing = [];
+  const targets = [];
+
+  document.querySelectorAll(selectors).forEach((el) => {
+    if (el.closest('.notranslate') || el.children.length > 0) return;
+    if (!el.dataset.btdtOrig) {
+      el.dataset.btdtOrig = el.textContent.replace(/\s+/g, ' ').trim();
+    }
+    const orig = el.dataset.btdtOrig;
+    if (!orig || orig.length < 2) return;
+    if (langCode === 'en') {
+      el.textContent = orig;
+      return;
+    }
+    const mapped = dict[orig] || gtxCache[orig];
+    if (mapped) {
+      el.textContent = mapped;
+    } else {
+      targets.push({ el, orig });
+      if (!missing.includes(orig)) missing.push(orig);
+    }
+  });
+
+  if (langCode === 'en' || missing.length === 0) return;
+
+  // Batch translate remaining visible strings via zero-banner GTX endpoint
+  const chunkSize = 25;
+  for (let i = 0; i < missing.length; i += chunkSize) {
+    const chunk = missing.slice(i, i + chunkSize);
+    try {
+      const joined = chunk.join('\n[[BTDT_SEP]]\n');
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(langCode)}&dt=t&q=${encodeURIComponent(joined)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      const translatedFull = (data && data[0]) ? data[0].map(part => part[0]).join('') : '';
+      const parts = translatedFull.split(/\[\[BTDT_SEP\]\]/i);
+      chunk.forEach((orig, idx) => {
+        if (parts[idx]) {
+          gtxCache[orig] = parts[idx].trim();
+        }
+      });
+    } catch (e) {}
+  }
+
+  try { localStorage.setItem(cacheKey, JSON.stringify(gtxCache)); } catch (e) {}
+  targets.forEach(({ el, orig }) => {
+    if (gtxCache[orig]) el.textContent = gtxCache[orig];
+  });
+};
