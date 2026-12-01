@@ -802,7 +802,12 @@ const BTDT_I18N = {
   renderLanguageList() {
     const allGrid = document.getElementById('btdtAllLangGrid');
     if (allGrid) {
-      allGrid.innerHTML = BTDT_ALL_LANGUAGES.map((l) => `
+      const sorted = [...BTDT_ALL_LANGUAGES].sort((a, b) => {
+        if (a.code === 'en') return -1;
+        if (b.code === 'en') return 1;
+        return a.name.localeCompare(b.name);
+      });
+      allGrid.innerHTML = sorted.map((l) => `
         <button onclick="BTDT_I18N.setLanguage('${l.code}')" data-lang-choice="${l.code}" data-lang-search="${l.name.toLowerCase()} ${l.native.toLowerCase()} ${l.code.toLowerCase()}" class="notranslate p-2.5 rounded-[10px] border border-white/10 hover:border-crimzon/60 bg-white/[0.03] hover:bg-white/[0.08] transition-all flex items-center justify-between text-left group">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="min-w-0">
@@ -844,6 +849,11 @@ if (typeof document !== 'undefined') {
   } else {
     BTDT_I18N.init();
   }
+  window.addEventListener('load', () => {
+    if (BTDT_I18N.currentLang && BTDT_I18N.currentLang !== 'en') {
+      setTimeout(() => BTDT_I18N.translateWholePage(BTDT_I18N.currentLang), 250);
+    }
+  });
 }
 
 // App Demo Translations (synced with site language switcher)
@@ -996,57 +1006,70 @@ const BTDT_PAGE_PHRASES = {
 
 BTDT_I18N.translateWholePage = async function (langCode) {
   const dict = BTDT_PAGE_PHRASES[langCode] || {};
-  const cacheKey = `btdt_gtx_cache_${langCode}`;
+  const cacheKey = `btdt_gtx_v2_${langCode}`;
   let gtxCache = {};
   try { gtxCache = JSON.parse(localStorage.getItem(cacheKey) || '{}'); } catch (e) {}
 
-  const selectors = 'header a, header button span, main h1, main h2, main h3, main p, main blockquote, main button span, main label, footer h2, footer p, footer button, footer a';
+  // Walk all visible text nodes across header, main, footer, and sections
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const p = node.parentElement;
+      if (!p) return NodeFilter.FILTER_REJECT;
+      const tag = p.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
+      if (p.closest('.notranslate, #btdtLangModal, #campusMarqueeTrack, svg')) return NodeFilter.FILTER_REJECT;
+      const txt = node.nodeValue.replace(/\s+/g, ' ').trim();
+      if (!txt || txt.length < 2 || /^[0-9€$£%+\-.,·→↓✕✓•:|]+$/.test(txt)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+
   const missing = [];
   const targets = [];
 
-  document.querySelectorAll(selectors).forEach((el) => {
-    if (el.closest('.notranslate') || el.children.length > 0) return;
-    if (!el.dataset.btdtOrig) {
-      el.dataset.btdtOrig = el.textContent.replace(/\s+/g, ' ').trim();
+  nodes.forEach((node) => {
+    if (node._btdtOrig === undefined) {
+      node._btdtOrig = node.nodeValue.replace(/\s+/g, ' ').trim();
     }
-    const orig = el.dataset.btdtOrig;
-    if (!orig || orig.length < 2) return;
+    const orig = node._btdtOrig;
+    if (!orig) return;
     if (langCode === 'en') {
-      el.textContent = orig;
+      node.nodeValue = orig;
       return;
     }
     const mapped = dict[orig] || gtxCache[orig];
     if (mapped) {
-      el.textContent = mapped;
+      node.nodeValue = mapped;
     } else {
-      targets.push({ el, orig });
+      targets.push({ node, orig });
       if (!missing.includes(orig)) missing.push(orig);
     }
   });
 
   if (langCode === 'en' || missing.length === 0) return;
 
-  // Batch translate remaining visible strings via zero-banner GTX endpoint
-  const chunkSize = 25;
-  for (let i = 0; i < missing.length; i += chunkSize) {
-    const chunk = missing.slice(i, i + chunkSize);
-    try {
-      const joined = chunk.join('\n[[BTDT_SEP]]\n');
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(langCode)}&dt=t&q=${encodeURIComponent(joined)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      const translatedFull = (data && data[0]) ? data[0].map(part => part[0]).join('') : '';
-      const parts = translatedFull.split(/\[\[BTDT_SEP\]\]/i);
-      chunk.forEach((orig, idx) => {
-        if (parts[idx]) {
-          gtxCache[orig] = parts[idx].trim();
-        }
-      });
-    } catch (e) {}
+  // Translate in small, reliable batches of 5 concurrent requests (no delimiter mangling)
+  const batchSize = 5;
+  for (let i = 0; i < missing.length; i += batchSize) {
+    const batch = missing.slice(i, i + batchSize);
+    await Promise.all(batch.map(async (orig) => {
+      try {
+        const u = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(langCode)}&dt=t&q=${encodeURIComponent(orig)}`;
+        const res = await fetch(u);
+        if (!res.ok) return;
+        const r = await res.json();
+        const t = (r && r[0]) ? r[0].map(p => p[0]).join('').trim() : '';
+        if (t) gtxCache[orig] = t;
+      } catch (e) {}
+    }));
   }
 
   try { localStorage.setItem(cacheKey, JSON.stringify(gtxCache)); } catch (e) {}
-  targets.forEach(({ el, orig }) => {
-    if (gtxCache[orig]) el.textContent = gtxCache[orig];
+  targets.forEach(({ node, orig }) => {
+    if (gtxCache[orig]) node.nodeValue = gtxCache[orig];
   });
 };
