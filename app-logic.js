@@ -176,21 +176,17 @@
       const logoGlow = (u.id === "unibo")
         ? "brightness-125"
         : "";
-      const radialGlow = (u.id === "unibo")
-        ? "radial-gradient(circle, rgba(255,90,46,0.42) 0%, rgba(255,90,46,0) 70%)"
-        : "radial-gradient(circle, rgba(255,90,46,0.24) 0%, rgba(255,90,46,0) 70%)";
       return `
       <div onclick="if(!window.getSelection()?.toString()) openDirectoryForUni('${safeName}')" class="uni-marquee-item relative inline-flex items-center gap-3.5 px-5 py-2 shrink-0 group cursor-pointer opacity-90 hover:opacity-100">
         <div class="uni-hover-pill absolute -top-8 left-1/2 whitespace-nowrap px-2.5 py-1 rounded-full bg-[#1b191a]/95 border border-crimzon/45 shadow-xl flex items-center gap-2 z-40">
           <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>
           <span class="font-mono text-[10px] text-white font-medium">${totalMentors} mentors · <span class="text-[#4ade80]">${onlineMentors} online</span></span>
         </div>
-        <div class="relative flex items-center justify-center shrink-0">
-          <span class="absolute -inset-2 rounded-full pointer-events-none" style="background:${radialGlow};"></span>
-          <img src="./media/unis-web/${u.id}.${ext}" alt="${u.shortName} emblem" class="relative h-11 w-auto max-w-[54px] object-contain ${logoGlow}" loading="lazy" />
+        <div class="w-14 h-12 flex items-center justify-center shrink-0 rounded-full" style="background: radial-gradient(circle, rgba(255,90,46,0.18) 0%, transparent 72%);">
+          <img src="./media/unis-web/${u.id}.${ext}" alt="${u.shortName} emblem" class="h-11 w-auto max-w-[54px] object-contain ${logoGlow}" loading="lazy" />
         </div>
         <div class="flex flex-col text-left">
-          <span class="text-[14px] font-medium text-white/95 group-hover:text-white whitespace-nowrap leading-tight transition-colors" style="text-shadow: 0 0 14px rgba(255,90,46,0.28);">${u.name}</span>
+          <span class="text-[14px] font-medium text-white/95 group-hover:text-white whitespace-nowrap leading-tight transition-colors">${u.name}</span>
           <span class="text-[10px] font-mono text-white/55 uppercase tracking-wider whitespace-nowrap mt-0.5">${u.city} · ${u.country}</span>
         </div>
       </div>
