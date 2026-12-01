@@ -672,6 +672,11 @@ const BTDT_I18N = {
     // Normalize aliases like zh-CN to zh
     if (langCode.startsWith('zh')) langCode = 'zh';
 
+    if (!BTDT_TRANSLATIONS[langCode]) {
+      // Fallback to English if language dictionary not yet loaded
+      langCode = 'en';
+    }
+
     this.currentLang = langCode;
     if (save) {
       localStorage.setItem('btdt_user_lang', langCode);
