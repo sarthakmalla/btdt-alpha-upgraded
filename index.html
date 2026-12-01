@@ -92,7 +92,16 @@
         }
         @media (max-width: 639px) {
             html, body { max-width: 100vw; overflow-x: hidden !important; }
-            .altiq-hero, section, main { max-width: 100vw; overflow-x: hidden !important; }
+            .altiq-hero, section, main, footer { max-width: 100vw; overflow-x: hidden !important; }
+            .rv-word, .reveal, .reveal-left, .reveal-right, .reveal-scale {
+                opacity: 1 !important;
+                filter: none !important;
+                transform: none !important;
+            }
+            .reveal-watermark { max-width: 100vw !important; overflow: hidden !important; font-size: clamp(44px, 14vw, 80px) !important; }
+            #siteFooter { padding-bottom: 76px !important; }
+            #siteFooter button, #mobileNav button { min-height: 40px; display: inline-flex; align-items: center; }
+            #alphaScrollTrack > button > div { transform: scale(0.82); transform-origin: top center; margin-bottom: -64px; }
         }
 
         /* Display Typography (Exact Altiq Panchang Scale) */
@@ -1023,7 +1032,7 @@
 
             <!-- Upper Hero Headline + Subheadline + CTAs (Depth 0.25 Parallax) -->
             <div id="heroUpperContent" data-scroll-depth="0.25" class="relative z-10 altiq-container flex flex-col items-center text-center pt-1 md:pt-3 gap-4 will-change-transform">
-                <div id="heroBrandH1" class="altiq-h1 text-[clamp(19px,5.4vw,26px)] sm:text-[38px] md:text-[50px] leading-[1.05] tracking-tight text-white whitespace-nowrap text-center"></div>
+                <div id="heroBrandH1" class="altiq-h1 text-[clamp(15px,4.4vw,22px)] sm:text-[38px] md:text-[50px] leading-[1.05] tracking-tight text-white whitespace-nowrap text-center"></div>
 
                 <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/15 bg-[#1b191a]/80 backdrop-blur-md" style="animation: heroContentReveal 0.88s var(--ease-altiq) 0.25s both;">
                     <span class="w-2 h-2 rounded-full bg-crimzon"></span>
@@ -1148,7 +1157,7 @@
             </div>
 
             <div class="altiq-container">
-                <div id="alphaScrollTrack" class="flex flex-wrap items-start justify-center gap-6 max-w-[960px] mx-auto will-change-transform transition-transform duration-200 ease-out">
+                <div id="alphaScrollTrack" class="grid grid-cols-2 sm:flex sm:flex-wrap items-start justify-center gap-4 sm:gap-6 max-w-[960px] mx-auto will-change-transform transition-transform duration-200 ease-out">
                     <button onclick="openAlphaPreview('./media/app-screenshots/login.png', '01 · Safe Auth & Log In')" class="relative hover:z-30 flex flex-col items-center gap-3 group cursor-pointer bg-transparent border-0 p-0">
                         <div class="relative transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.32] group-hover:-translate-y-4" style="width:186px;height:380px;">
                             <div class="absolute top-0 left-0 origin-top-left" style="width:490px;height:1000px;transform:scale(0.38);">
@@ -1282,10 +1291,10 @@
                             <div id="altiqTerminalBody" class="p-5 font-mono text-[12px] leading-[1.85] min-h-[210px]">
                                 <p class="text-white"><span class="text-crimzon">$</span> <span id="termCmd">btdt match --from India --campus tum-munich</span></p>
                                 <div id="termLines" class="mt-2 space-y-1">
-                                    <p class="term-line flex justify-between text-[#8c8587]"><span>✓ verified Student ID &amp; enrollment doc</span><span class="text-[#d8d2d3]">100%</span></p>
-                                    <p class="term-line flex justify-between text-[#8c8587]"><span>✓ matched countrymen (Hindi / English)</span><span class="text-[#d8d2d3]">2 live</span></p>
-                                    <p class="term-line flex justify-between text-[#8c8587]"><span>✓ transcript seal &amp; dorm waitlist notes</span><span class="text-[#d8d2d3]">ready</span></p>
-                                    <p class="term-line flex justify-between text-crimzon pt-1"><span>→ Boarding Pass #BTDT-4821 issued</span><span>&lt; 2h</span></p>
+                                    <p class="term-line flex justify-between gap-2 text-[#8c8587]"><span>✓ verified Student ID &amp; enrollment doc</span><span class="text-[#d8d2d3] shrink-0 whitespace-nowrap">100%</span></p>
+                                    <p class="term-line flex justify-between gap-2 text-[#8c8587]"><span>✓ matched countrymen (Hindi / English)</span><span class="text-[#d8d2d3] shrink-0 whitespace-nowrap">2 live</span></p>
+                                    <p class="term-line flex justify-between gap-2 text-[#8c8587]"><span>✓ transcript seal &amp; dorm waitlist notes</span><span class="text-[#d8d2d3] shrink-0 whitespace-nowrap">ready</span></p>
+                                    <p class="term-line flex justify-between gap-2 text-crimzon pt-1"><span>→ Boarding Pass #BTDT-4821 issued</span><span class="shrink-0 whitespace-nowrap">&lt; 2h</span></p>
                                 </div>
                                 <div class="mt-3"><span class="term-cursor"></span></div>
                             </div>
@@ -1411,9 +1420,9 @@
                             </svg>
 
                             <div class="font-mono text-[11px] space-y-1.5 text-[#8c8587]">
-                                <p class="flex justify-between"><span><span class="text-[#d8d2d3]">14:02</span> [GUARD] Blocked external phone number</span><span class="text-crimzon">SAFE</span></p>
-                                <p class="flex justify-between"><span><span class="text-[#d8d2d3]">14:04</span> [PASS] Boarding Pass #BTDT-4821 synced</span><span class="text-[#4ade80]">200</span></p>
-                                <p class="flex justify-between"><span><span class="text-[#d8d2d3]">14:05</span> [VERIFY] Student ID &amp; campus track confirmed</span><span class="text-[#4ade80]">OK</span></p>
+                                <p class="flex justify-between gap-2"><span><span class="text-[#d8d2d3]">14:02</span> [GUARD] Blocked external phone number</span><span class="text-crimzon shrink-0 whitespace-nowrap">SAFE</span></p>
+                                <p class="flex justify-between gap-2"><span><span class="text-[#d8d2d3]">14:04</span> [PASS] Boarding Pass #BTDT-4821 synced</span><span class="text-[#4ade80] shrink-0 whitespace-nowrap">200</span></p>
+                                <p class="flex justify-between gap-2"><span><span class="text-[#d8d2d3]">14:05</span> [VERIFY] Student ID &amp; campus track confirmed</span><span class="text-[#4ade80] shrink-0 whitespace-nowrap">OK</span></p>
                             </div>
                         </div>
                         <div class="space-y-2">
@@ -1630,12 +1639,12 @@
 
                 <!-- Airport Meet & Greet Switch -->
                 <div class="flex flex-col items-center gap-2 mb-8 reveal">
-                    <div class="flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-[#1b191a]">
-                        <span id="pLabelLeft" class="font-mono text-[11.5px] text-white transition-colors">Text-First Only</span>
-                        <button id="airportSwitch" role="switch" aria-checked="false" onclick="togglePricingAirport()" class="crimzon-switch" aria-label="Toggle Airport Meet and Greet Add-on">
+                    <div class="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 rounded-full border border-white/10 bg-[#1b191a]">
+                        <span id="pLabelLeft" class="font-mono text-[10px] sm:text-[11.5px] text-white transition-colors whitespace-nowrap">Text-First Only</span>
+                        <button id="airportSwitch" role="switch" aria-checked="false" onclick="togglePricingAirport()" class="crimzon-switch shrink-0" aria-label="Toggle Airport Meet and Greet Add-on">
                             <span class="crimzon-switch-knob"></span>
                         </button>
-                        <span id="pLabelRight" class="font-mono text-[11.5px] text-[#8c8587] transition-colors">+ Airport Meet &amp; Greet (+€40)</span>
+                        <span id="pLabelRight" class="font-mono text-[10px] sm:text-[11.5px] text-[#8c8587] transition-colors whitespace-nowrap">+ Airport Meet &amp; Greet (+€40)</span>
                     </div>
                     <p class="font-mono text-[11px] text-[#8c8587]">Transparent fixed pricing · Incoming student pays all ride &amp; transit costs</p>
                 </div>
