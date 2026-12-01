@@ -1045,17 +1045,17 @@
                             }).join(" ");
                         }
                         sweepText(document.getElementById('heroBrandH1'), "Been There, Done That", 220, 20);
-                        sweepText(document.getElementById('heroH1'), "Find your student buddy before you move abroad", 520, 18);
+                        sweepText(document.getElementById('heroH1'), "Find a trusted mentor on your new campus", 520, 18);
                     })();
                 </script>
 
                 <p data-i18n="hero.sub" class="font-mono text-[11.5px] md:text-[12.5px] uppercase tracking-[0.06em] text-[#a39c9e] max-w-[660px] leading-relaxed" style="animation: heroContentReveal 0.9s var(--ease-altiq) 0.95s both;">
-                    Honest 1-on-1 answers on housing, paperwork &amp; campus life from verified seniors who speak your language
+                    Honest 1-on-1 answers on housing, paperwork &amp; campus life from upperclassmen already at your university
                 </p>
 
                 <div class="flex flex-wrap items-center justify-center gap-3 pt-1" style="animation: heroContentReveal 0.85s var(--ease-altiq) 1.08s both;">
                     <button onclick="goToSection('find-match')" class="altiq-btn-primary">
-                        <span class="btn-flip"><span data-i18n="hero.btnMatch">Find Your Campus Buddy →</span><span aria-hidden="true">Find Your Campus Buddy →</span></span>
+                        <span class="btn-flip"><span data-i18n="hero.btnMatch">Find Your Campus Mentor →</span><span aria-hidden="true">Find Your Campus Mentor →</span></span>
                     </button>
                     <button onclick="openAppDemo('os_home')" class="altiq-btn-secondary">
                         <span class="btn-flip"><span data-i18n="hero.btnDemo">Interactive App Demo</span><span aria-hidden="true">Interactive App Demo</span></span>
@@ -1245,7 +1245,7 @@
                     <p class="altiq-eyebrow">Built for clarity</p>
                     <h2 class="altiq-h2">Built for real answers before you fly</h2>
                     <p class="crimzon-body max-w-[540px] mx-auto">
-                        Housing reality, paperwork walkthroughs, and local Week-1 setup straight from seniors who moved from your home country first.
+                        Housing reality, paperwork walkthroughs, and Week-1 setup straight from students who moved ahead of you.
                     </p>
                 </div>
 
@@ -1495,7 +1495,7 @@
                 <div class="text-center max-w-[700px] mx-auto mb-10 space-y-3 reveal">
                     <p class="altiq-eyebrow">How it works</p>
                     <h2 class="altiq-h2">From admission to arrival week</h2>
-                    <p class="crimzon-body">Your entire relocation pocketed in three clear steps — verified seniors, written receipts, and live app preview.</p>
+                    <p class="crimzon-body">Your entire move simplified in three steps — real campus mentors, written notes, and live app preview.</p>
                 </div>
 
                 <div class="relative max-w-[960px] mx-auto py-4">
@@ -1508,7 +1508,7 @@
                             <div class="altiq-card p-6 space-y-3 reveal-left">
                                 <span class="font-mono text-[11px] uppercase tracking-wider text-crimzon">Step 01</span>
                                 <h3 class="altiq-h3-lg">Pick Your Countryman</h3>
-                                <p class="crimzon-body text-[14px]">Filter verified seniors and alumni by your home country, native language, and exact destination university.</p>
+                                <p class="crimzon-body text-[14px]">Filter enrolled students and alumni by nationality, spoken language, and exact destination campus.</p>
                                 <div class="altiq-well px-3.5 py-2 font-mono text-[11.5px] text-[#d8d2d3]">
                                     <span class="text-crimzon">$</span> btdt filter --home IN --uni tum
                                 </div>
@@ -1741,94 +1741,103 @@
         </section>
 
         <!-- SECTION 8: FAQ ACCORDION (ALTIQ CENTERED SINGLE-COLUMN STYLE) -->
-        <section id="faq" class="py-12 md:py-14 border-t border-white/[0.06] scroll-mt-24">
-            <div class="altiq-container max-w-[820px]">
-                <div class="text-center mb-8 space-y-3 reveal">
-                    <p class="altiq-eyebrow" style="font-size:15.5px;">FAQ</p>
-                    <h2 class="altiq-h2">Questions, answered</h2>
-                </div>
-
-                <div class="space-y-3">
-                    <!-- Item 1 open by default like Altiq -->
-                    <div class="faq-item open p-5 md:p-6 cursor-pointer transition-colors" onclick="toggleFaq(this)">
-                        <div class="flex items-center justify-between gap-4">
-                            <h3 class="font-display text-[13.5px] md:text-[14.5px] font-extrabold uppercase text-white">Does BTDT provide visas or act as a visa agency?</h3>
-                            <span class="faq-toggle-badge font-mono text-[12px] text-crimzon shrink-0"></span>
-                        </div>
-                        <div class="faq-grid"><div class="faq-inner"><p class="text-[14.5px] leading-relaxed text-[#a39c9e] pt-4">No. BTDT is strictly a peer-to-peer network connecting incoming students with Verified Alumni and Been There, Done That Mentors from their home country. Mentors share practical do's &amp; don'ts from lived experience — we never provide, process, or file visas.</p></div></div>
+        <!-- SECTION 8 + 9 COMBINED: MINIMAL FAQ + LAND WITH CLARITY ON ONE PAGE -->
+        <section id="faq" class="py-12 md:py-16 border-t border-white/[0.06] scroll-mt-24 relative overflow-hidden">
+            <div class="pricing-orb opacity-30" aria-hidden="true"></div>
+            <div class="altiq-container max-w-[1140px] relative z-[5]">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 md:gap-8 items-end mb-5 reveal">
+                    <div class="sm:col-span-7 space-y-1.5">
+                        <p class="altiq-eyebrow" style="font-size:26px;font-weight:700;letter-spacing:0.14em;">FAQ</p>
+                        <h2 class="altiq-h3-lg">Questions, answered</h2>
                     </div>
-
-                    <div class="faq-item p-5 md:p-6 cursor-pointer transition-colors" onclick="toggleFaq(this)">
-                        <div class="flex items-center justify-between gap-4">
-                            <h3 class="font-display text-[13.5px] md:text-[14.5px] font-extrabold uppercase text-white">How do async Q&amp;A passes vs. 1-on-1 calls work?</h3>
-                            <span class="faq-toggle-badge font-mono text-[12px] text-crimzon shrink-0"></span>
-                        </div>
-                        <div class="faq-grid"><div class="faq-inner"><p class="text-[14.5px] leading-relaxed text-[#a39c9e] pt-4">Choose €15 for a relaxed 24h async Q&amp;A where you submit questions beforehand, €25 for a focused 25-minute live call + custom written landing checklist, or €80–€100 for full Weeks 1–2 arrival setup.</p></div></div>
-                    </div>
-
-                    <div class="faq-item p-5 md:p-6 cursor-pointer transition-colors" onclick="toggleFaq(this)">
-                        <div class="flex items-center justify-between gap-4">
-                            <h3 class="font-display text-[13.5px] md:text-[14.5px] font-extrabold uppercase text-white">How are mentors verified &amp; how is Aura scored?</h3>
-                            <span class="faq-toggle-badge font-mono text-[12px] text-crimzon shrink-0"></span>
-                        </div>
-                        <div class="faq-grid"><div class="faq-inner"><p class="text-[14.5px] leading-relaxed text-[#a39c9e] pt-4">Every peer is verified using their Student ID card, official enrollment documents, or Alumni Diploma. Aura (/100) aggregates Accuracy, Response Speed, and Clarity from completed paid sessions, and negative reviews are never hidden.</p></div></div>
-                    </div>
-
-                    <div class="faq-item p-5 md:p-6 cursor-pointer transition-colors" onclick="toggleFaq(this)">
-                        <div class="flex items-center justify-between gap-4">
-                            <h3 class="font-display text-[13.5px] md:text-[14.5px] font-extrabold uppercase text-white">What does the +€40 Airport Meet &amp; Greet include?</h3>
-                            <span class="faq-toggle-badge font-mono text-[12px] text-crimzon shrink-0"></span>
-                        </div>
-                        <div class="faq-grid"><div class="faq-inner"><p class="text-[14.5px] leading-relaxed text-[#a39c9e] pt-4">Your mentor meets you at the arrivals terminal and escorts you to your dorm or apartment via local public transit, Uber, or Bolt. All transit and ride fares are paid directly by the incoming student.</p></div></div>
-                    </div>
-
-                    <div class="faq-item p-5 md:p-6 cursor-pointer transition-colors" onclick="toggleFaq(this)">
-                        <div class="flex items-center justify-between gap-4">
-                            <h3 class="font-display text-[13.5px] md:text-[14.5px] font-extrabold uppercase text-white">Can my university enroll or open a chapter on BTDT?</h3>
-                            <span class="faq-toggle-badge font-mono text-[12px] text-crimzon shrink-0"></span>
-                        </div>
-                        <div class="faq-grid"><div class="faq-inner"><p class="text-[14.5px] leading-relaxed text-[#a39c9e] pt-4">Yes. Any university worldwide can join via Enroll University in our Directory or Footer, immediately opening chapters across all 14 home countries.</p></div></div>
+                    <div class="sm:col-span-5 sm:text-center">
+                        <h2 class="altiq-h2" style="font-size:clamp(24px,2.4vw,32px);">Land with clarity</h2>
                     </div>
                 </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 md:gap-8 items-stretch">
+                    <!-- Left: Minimal Compact FAQ -->
+                    <div class="sm:col-span-7 flex flex-col justify-between gap-2.5">
+                        <div class="space-y-2.5">
+                            <div class="faq-item open p-3.5 md:p-4 cursor-pointer transition-colors" onclick="toggleFaq(this)">
+                                <div class="flex items-center justify-between gap-3">
+                                    <h3 class="font-display text-[12px] md:text-[12.5px] uppercase text-white">Does BTDT provide visas or act as a visa agency?</h3>
+                                    <span class="faq-toggle-badge font-mono text-[11px] text-crimzon shrink-0"></span>
+                                </div>
+                                <div class="faq-grid"><div class="faq-inner"><p class="text-[12.5px] leading-relaxed text-[#a39c9e] pt-2.5">No. BTDT is strictly a peer-to-peer network connecting incoming students with Verified Alumni and Mentors from their home country — we never provide or process visas.</p></div></div>
+                            </div>
 
-            </div>
-        </section>
+                            <div class="faq-item p-3.5 md:p-4 cursor-pointer transition-colors" onclick="toggleFaq(this)">
+                                <div class="flex items-center justify-between gap-3">
+                                    <h3 class="font-display text-[12px] md:text-[12.5px] uppercase text-white">How do async Q&amp;A passes vs. 1-on-1 calls work?</h3>
+                                    <span class="faq-toggle-badge font-mono text-[11px] text-crimzon shrink-0"></span>
+                                </div>
+                                <div class="faq-grid"><div class="faq-inner"><p class="text-[12.5px] leading-relaxed text-[#a39c9e] pt-2.5">Choose €15 for 24h async Q&amp;A, €25 for a 25-min live call + custom landing checklist, or €80–€100 for Weeks 1–2 arrival setup.</p></div></div>
+                            </div>
 
-        <!-- SECTION 9: BOTTOM CTA CARD (ALTIQ EDGE GLOW CARD STYLE) -->
-        <section id="contact" class="py-20 md:py-24 relative overflow-hidden">
-            <div class="pricing-orb opacity-40" aria-hidden="true"></div>
-            <div class="altiq-container relative z-[5]">
-                <div class="altiq-card max-w-[740px] mx-auto p-8 md:p-12 text-center space-y-6 reveal-scale">
-                    <h2 class="altiq-h2">Land with clarity</h2>
-                    <p class="crimzon-body max-w-[460px] mx-auto">
-                        Get launch updates and early access when BTDT goes live at your destination campus.
-                    </p>
+                            <div class="faq-item p-3.5 md:p-4 cursor-pointer transition-colors" onclick="toggleFaq(this)">
+                                <div class="flex items-center justify-between gap-3">
+                                    <h3 class="font-display text-[12px] md:text-[12.5px] uppercase text-white">How are mentors verified &amp; how is Aura scored?</h3>
+                                    <span class="faq-toggle-badge font-mono text-[11px] text-crimzon shrink-0"></span>
+                                </div>
+                                <div class="faq-grid"><div class="faq-inner"><p class="text-[12.5px] leading-relaxed text-[#a39c9e] pt-2.5">Every peer is verified using Student ID, enrollment docs, or Alumni Diploma. Aura (/100) aggregates Accuracy, Speed, and Clarity from paid sessions.</p></div></div>
+                            </div>
 
-                    <form onsubmit="event.preventDefault(); const inp = document.getElementById('edgeEmailInput'); if(inp && inp.value){ if(window.showToast) showToast('Thanks! We will notify ' + inp.value + ' at launch.'); inp.value = ''; }" class="flex flex-col sm:flex-row items-stretch justify-center gap-3 max-w-[500px] mx-auto pt-2">
-                        <input id="edgeEmailInput" type="email" required placeholder="you@university.edu" class="flex-1 bg-[#0f0e0f] border border-white/10 rounded-[6px] px-4 py-3 font-mono text-[12.5px] text-white placeholder:text-white/35 focus:outline-none focus:border-crimzon">
-                        <button type="submit" class="altiq-btn-primary shrink-0">
-                            <span class="btn-flip"><span>Get Launch Updates</span><span aria-hidden="true">Get Launch Updates</span></span>
-                        </button>
-                    </form>
+                            <div class="faq-item p-3.5 md:p-4 cursor-pointer transition-colors" onclick="toggleFaq(this)">
+                                <div class="flex items-center justify-between gap-3">
+                                    <h3 class="font-display text-[12px] md:text-[12.5px] uppercase text-white">What does the +€40 Airport Meet &amp; Greet include?</h3>
+                                    <span class="faq-toggle-badge font-mono text-[11px] text-crimzon shrink-0"></span>
+                                </div>
+                                <div class="faq-grid"><div class="faq-inner"><p class="text-[12.5px] leading-relaxed text-[#a39c9e] pt-2.5">Your mentor meets you at arrivals and escorts you to your dorm via local transit, Uber, or Bolt (ride fares paid directly by the student).</p></div></div>
+                            </div>
 
-                    <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-                        <div class="flex -space-x-2">
-                            <img src="./media/avatar-1.jpg" alt="" class="w-7 h-7 rounded-full object-cover border-2 border-[#1b191a]">
-                            <img src="./media/avatar-2.jpg" alt="" class="w-7 h-7 rounded-full object-cover border-2 border-[#1b191a]">
-                            <img src="./media/avatar-3.jpg" alt="" class="w-7 h-7 rounded-full object-cover border-2 border-[#1b191a]">
-                            <img src="./media/avatar-4.jpg" alt="" class="w-7 h-7 rounded-full object-cover border-2 border-[#1b191a]">
-                            <img src="./media/avatar-5.jpg" alt="" class="w-7 h-7 rounded-full object-cover border-2 border-[#1b191a]">
+                            <div class="faq-item p-3.5 md:p-4 cursor-pointer transition-colors" onclick="toggleFaq(this)">
+                                <div class="flex items-center justify-between gap-3">
+                                    <h3 class="font-display text-[12px] md:text-[12.5px] uppercase text-white">Can my university enroll or open a chapter on BTDT?</h3>
+                                    <span class="faq-toggle-badge font-mono text-[11px] text-crimzon shrink-0"></span>
+                                </div>
+                                <div class="faq-grid"><div class="faq-inner"><p class="text-[12.5px] leading-relaxed text-[#a39c9e] pt-2.5">Yes. Any university worldwide can join via Enroll University in our Directory or Footer across all 14 home countries.</p></div></div>
+                            </div>
                         </div>
-                        <span class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8c8587]">840+ Verified Peer Tracks Live</span>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-white/[0.06]">
-                        <button onclick="openDirectoryView()" class="altiq-btn-secondary text-[11px] py-2 px-4">
-                            <span class="btn-flip"><span>Browse 840+ Peers →</span><span aria-hidden="true">Browse 840+ Peers →</span></span>
-                        </button>
+                    <!-- Right: Land with clarity CTA -->
+                    <div id="contact" class="sm:col-span-5 altiq-card p-6 md:p-7 text-center flex flex-col justify-between gap-5 reveal-scale scroll-mt-24">
+                        <div class="space-y-4">
+                            <p class="crimzon-body text-[13.5px] max-w-[380px] mx-auto">
+                                Get launch updates and early access when BTDT goes live at your destination campus.
+                            </p>
+
+                            <form onsubmit="event.preventDefault(); const inp = document.getElementById('edgeEmailInput'); if(inp && inp.value){ if(window.showToast) showToast('Thanks! We will notify ' + inp.value + ' at launch.'); inp.value = ''; }" class="flex flex-col gap-2.5">
+                                <input id="edgeEmailInput" type="email" required placeholder="you@university.edu" class="w-full bg-[#0f0e0f] border border-white/10 rounded-[6px] px-4 py-2.5 font-mono text-[12px] text-white placeholder:text-white/35 focus:outline-none focus:border-crimzon">
+                                <button type="submit" class="altiq-btn-primary w-full py-2.5">
+                                    <span class="btn-flip"><span>Get Launch Updates</span><span aria-hidden="true">Get Launch Updates</span></span>
+                                </button>
+                            </form>
+
+                            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                                <div class="flex -space-x-2">
+                                    <img src="./media/avatar-1.jpg" alt="" class="w-6 h-6 rounded-full object-cover border-2 border-[#1b191a]">
+                                    <img src="./media/avatar-2.jpg" alt="" class="w-6 h-6 rounded-full object-cover border-2 border-[#1b191a]">
+                                    <img src="./media/avatar-3.jpg" alt="" class="w-6 h-6 rounded-full object-cover border-2 border-[#1b191a]">
+                                    <img src="./media/avatar-4.jpg" alt="" class="w-6 h-6 rounded-full object-cover border-2 border-[#1b191a]">
+                                    <img src="./media/avatar-5.jpg" alt="" class="w-6 h-6 rounded-full object-cover border-2 border-[#1b191a]">
+                                </div>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8c8587]">840+ Verified Mentors</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/[0.06] space-y-4 text-left">
+                            <ul class="space-y-2 text-[12.5px] text-[#d8d2d3]">
+                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>Enrolled mentors who share your background</span></li>
+                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>30+ global universities · 14 native languages</span></li>
+                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>Fixed €15–€100 tiers · zero agency commission</span></li>
+                            </ul>
+                            <button onclick="openDirectoryView()" class="altiq-btn-secondary w-full text-[11px] py-2 px-4">
+                                <span class="btn-flip"><span>Browse 840+ Peers →</span><span aria-hidden="true">Browse 840+ Peers →</span></span>
+                            </button>
+                        </div>
                     </div>
                 </div>
-
             </div>
         </section>
     </main>
@@ -1915,7 +1924,7 @@
 
             <div class="altiq-card p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 border-crimzon/40">
                 <div class="space-y-1">
-                    <h3 class="altiq-h3-lg">See it before you fly</h3>
+                    <h3 class="altiq-h3-lg">Preview your move before departure</h3>
                     <p class="text-[14px] text-[#a39c9e]">Step inside the interactive iPhone 18 Pro Max app demo or apply as a verified mentor.</p>
                 </div>
                 <div class="flex flex-wrap gap-3 shrink-0">
@@ -2351,7 +2360,7 @@
         </div>
     </div>
 
-    <script src="./translations.js?v=20261201_27"></script>
+    <script src="./translations.js?v=20261201_29"></script>
     <script src="./peers-data.js?v=20261130_altiq"></script>
     <script src="./app-logic.js?v=20261201_22"></script>
     <style id="btdtDynamicFontStyle">
