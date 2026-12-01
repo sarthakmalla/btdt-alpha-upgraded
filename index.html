@@ -12,7 +12,7 @@
     <!-- University Crest Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Crimson+Pro:wght@500;600&family=EB+Garamond:wght@500;600&family=Instrument+Serif:ital@0;1&family=Libre+Baskerville:wght@400;700&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Exo+2:wght@500;600;700;800&family=Jura:wght@500;600;700&family=Michroma&family=Oxanium:wght@500;600;700;800&family=Quantico:wght@400;700&family=Rajdhani:wght@500;600;700&family=Saira:wght@500;600;700;800&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -250,19 +250,40 @@
             -webkit-backdrop-filter: blur(15px);
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
         }
+        .altiq-nav-shell:hover {
+            border-color: rgba(255, 90, 46, 0.3);
+            box-shadow: 0 14px 36px rgba(255, 90, 46, 0.12);
+            transform: translateY(-1px);
+        }
         .altiq-nav-link {
+            position: relative;
             font-family: var(--font-body);
             font-size: 12px;
             font-weight: 500;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             color: #a39c9e;
-            transition: color 0.24s ease;
+            transition: color 0.24s ease, transform 0.24s var(--ease-spring);
             cursor: pointer;
             white-space: nowrap;
         }
+        .altiq-nav-link::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -4px;
+            width: 0;
+            height: 1.5px;
+            background: #ff5a2e;
+            transform: translateX(-50%);
+            transition: width 0.25s var(--ease-spring);
+        }
         .altiq-nav-link:hover, .altiq-nav-link.active {
             color: #ffffff;
+            transform: translateY(-1.5px);
+        }
+        .altiq-nav-link:hover::after, .altiq-nav-link.active::after {
+            width: 100%;
         }
 
         /* ================================================================== */
@@ -650,7 +671,7 @@
             background: linear-gradient(90deg, #ff5a2e, #ff8a55);
             transform-origin: left center;
             transform: scaleX(0);
-            transition: transform 1.1s var(--ease-altiq);
+            transition: transform 1.8s var(--ease-altiq);
         }
         .is-visible .latency-fill { transform: scaleX(1); }
 
@@ -659,25 +680,84 @@
             border-radius: 3px 3px 1px 1px;
             background: linear-gradient(180deg, #ff8a55 0%, #ff5a2e 100%);
             transform-origin: bottom center;
-            transform: scaleY(0.08);
-            transition: transform 0.9s var(--ease-altiq);
+            transform: scaleY(0.06);
+            transition: transform 1.8s var(--ease-altiq);
         }
         .is-visible .gpu-bar { transform: scaleY(1); }
 
+        .wave-line {
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 2.1s var(--ease-altiq);
+        }
+        .is-visible .wave-line { stroke-dashoffset: 0; }
+        .wave-fill {
+            opacity: 0;
+            transition: opacity 1.6s ease 0.35s;
+        }
+        .is-visible .wave-fill { opacity: 1; }
+
+        @keyframes gpuBarHover {
+            0% { transform: scaleY(0.12); }
+            100% { transform: scaleY(1); }
+        }
+        .bento-coverage-card:hover .gpu-bar {
+            animation: gpuBarHover 1.1s var(--ease-altiq) both;
+        }
+        @keyframes waveDrawHover {
+            0% { stroke-dashoffset: 440; }
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes waveFillHover {
+            0% { opacity: 0.1; }
+            100% { opacity: 1; }
+        }
+        .bento-tracks-card:hover .wave-line {
+            animation: waveDrawHover 1.4s var(--ease-altiq) both;
+        }
+        .bento-tracks-card:hover .wave-fill {
+            animation: waveFillHover 1.2s ease 0.15s both;
+        }
+
         /* Marquee */
         .marquee-wrap {
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: visible;
+            padding-top: 38px;
+            margin-top: -38px;
+            padding-bottom: 12px;
             -webkit-mask-image: linear-gradient(270deg, rgba(0,0,0,0) 0%, #000 14%, #000 86%, rgba(0,0,0,0) 100%);
             mask-image: linear-gradient(270deg, rgba(0,0,0,0) 0%, #000 14%, #000 86%, rgba(0,0,0,0) 100%);
         }
         .marquee-track {
             display: flex;
             width: max-content;
-            gap: 16px;
+            gap: 18px;
             will-change: transform;
-            animation: tickerLoop 115s linear infinite;
+            backface-visibility: hidden;
+            transform: translate3d(0, 0, 0);
+            animation: tickerLoop 160s linear infinite;
         }
-        .marquee-track:hover, .marquee-track.is-paused { animation-play-state: paused; }
+        .marquee-wrap:hover .marquee-track, .marquee-track:hover, .marquee-track.is-paused { animation-play-state: paused !important; }
+        .uni-marquee-item {
+            transition: transform 0.25s ease 0s, opacity 0.2s ease;
+        }
+        .uni-marquee-item:hover {
+            transform: scale(1.14);
+            transition: transform 0.3s var(--ease-spring) 0.1s, opacity 0.2s ease;
+            z-index: 30;
+        }
+        .uni-hover-pill {
+            opacity: 0;
+            transform: translate(-50%, 6px) scale(0.92);
+            pointer-events: none;
+            transition: opacity 0.2s ease 0s, transform 0.2s ease 0s;
+        }
+        .uni-marquee-item:hover .uni-hover-pill {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+            transition: opacity 0.22s ease 0.1s, transform 0.25s var(--ease-spring) 0.1s;
+        }
         @keyframes tickerLoop { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 
         /* 3-Step Timeline Glowing Spine */
@@ -829,14 +909,18 @@
     <!-- FLOATING ALTIQ NAVBAR (FULL-WIDTH AT TOP -> GLASS PILL ON SCROLL)  -->
     <!-- ================================================================== -->
     <header id="altiqHeader" class="altiq-header-wrap hero-nav-enter">
+    <script>
+        (function(){ var h = document.getElementById('altiqHeader'); if(h) h.addEventListener('animationend', function(){ h.classList.remove('hero-nav-enter'); }, { once: true }); })();
+    </script>
         <div class="altiq-nav-shell">
             <!-- Left: Ticket Stub BTDT Logo + Tagline -->
             <button onclick="showLanding(true)" class="flex items-center text-left shrink-0 group cursor-pointer" aria-label="BTDT Home">
                 <img src="./assets/logo.svg?v=6" alt="BTDT (Been There, Done That)" class="h-11 w-auto hover:opacity-95 transition-opacity">
             </button>
 
-            <!-- Center: Clean Altiq Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
+            <!-- Center: Clean Altiq Navigation Links (visible sm+ for split-screen & desktop) -->
+            <nav class="hidden sm:flex items-center gap-3 md:gap-4 xl:gap-5 text-[11.5px] whitespace-nowrap" aria-label="Main Navigation">
+                <button onclick="showLanding(true)" class="altiq-nav-link">Home</button>
                 <button onclick="goToSection('product')" data-i18n="nav.product" class="altiq-nav-link">Features</button>
                 <button onclick="openDirectoryView()" data-i18n="nav.peers" class="altiq-nav-link">Peers</button>
                 <button onclick="openStoryView()" data-i18n="nav.story" class="altiq-nav-link">Our Story</button>
@@ -844,7 +928,7 @@
                 <button onclick="goToSection('faq')" class="altiq-nav-link">FAQ</button>
 
                 <!-- Campuses Dropdown -->
-                <div class="relative" id="campusesDropdownGroup">
+                <div class="relative hidden md:block" id="campusesDropdownGroup">
                     <button onclick="toggleCampusesDropdown(event)" class="altiq-nav-link inline-flex items-center gap-1">
                         <span>Campuses</span>
                         <svg class="w-3 h-3 text-silver" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
@@ -876,19 +960,18 @@
                 </div>
             </nav>
 
-            <!-- Right: Quick Language + Join Mentor + Primary Ember CTA (Open App Demo) -->
-            <div class="flex items-center gap-2.5 shrink-0">
-                <button onclick="BTDT_I18N.openModal()" id="navLangBtn" class="notranslate hidden sm:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-[6px] border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] font-mono text-[11px] text-white/85 transition-colors cursor-pointer" aria-label="Select Language">
-                    <span id="navLangFlag" class="notranslate">🌐</span>
-                    <span id="navLangName" class="notranslate uppercase">EN</span>
+            <!-- Right: Quick Language + Join as a Mentor + Primary Ember CTA (Open App Demo) -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="BTDT_I18N.openModal()" id="navLangBtn" class="notranslate hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-[6px] border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] font-mono text-[10.5px] text-white/85 transition-colors cursor-pointer whitespace-nowrap" aria-label="Select Language">
+                    <span id="navLangName" class="notranslate">English</span>
                 </button>
-                <button onclick="openModal('joinMentorModal')" class="altiq-btn-secondary hidden md:inline-flex py-[9px] px-3.5 text-[11px]">
-                    <span class="btn-flip"><span>Join Mentor</span><span>Join Mentor</span></span>
+                <button onclick="openModal('joinMentorModal')" class="altiq-btn-secondary hidden sm:inline-flex py-[8px] px-2.5 text-[10.5px] whitespace-nowrap">
+                    <span class="btn-flip"><span>Join as a Mentor</span><span>Join as a Mentor</span></span>
                 </button>
-                <button onclick="openAppDemo('os_home')" class="altiq-btn-primary py-[10px] px-4 text-[11.5px]" data-i18n-ignore="true">
+                <button onclick="openAppDemo('os_home')" class="altiq-btn-primary py-[8px] px-3 text-[11px] whitespace-nowrap" data-i18n-ignore="true">
                     <span class="btn-flip"><span data-i18n="nav.demo">App Demo</span><span aria-hidden="true">App Demo</span></span>
                 </button>
-                <button onclick="toggleMobileNav()" aria-label="Toggle Menu" class="lg:hidden w-9 h-9 rounded-[6px] border border-white/15 bg-white/[0.03] flex items-center justify-center text-white">
+                <button onclick="toggleMobileNav()" aria-label="Toggle Menu" class="sm:hidden w-9 h-9 rounded-[6px] border border-white/15 bg-white/[0.03] flex items-center justify-center text-white">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
             </div>
@@ -897,13 +980,14 @@
         <!-- Mobile Menu -->
         <div id="mobileNav" class="hidden lg:hidden mt-2 mx-auto max-w-[1100px] bg-[#1b191a]/95 backdrop-blur-xl border border-white/15 rounded-[12px] p-4 shadow-2xl pointer-events-auto">
             <div class="grid grid-cols-2 gap-2 text-[12px] font-mono uppercase">
+                <button onclick="toggleMobileNav(); showLanding(true)" class="text-left px-3 py-2.5 rounded-[6px] bg-white/[0.04] text-white/90">Home</button>
                 <button onclick="toggleMobileNav(); goToSection('product')" class="text-left px-3 py-2.5 rounded-[6px] bg-white/[0.04] text-white/90">Features</button>
                 <button onclick="toggleMobileNav(); openDirectoryView()" class="text-left px-3 py-2.5 rounded-[6px] bg-white/[0.04] text-white/90">Enrolled Peers</button>
                 <button onclick="toggleMobileNav(); openStoryView()" class="text-left px-3 py-2.5 rounded-[6px] bg-white/[0.04] text-white/90">Our Story</button>
                 <button onclick="toggleMobileNav(); openAppDemo('os_home')" class="text-left px-3 py-2.5 rounded-[6px] bg-crimzon/20 text-crimzon border border-crimzon/40">Live App Demo</button>
                 <button onclick="toggleMobileNav(); goToSection('pricing')" class="text-left px-3 py-2.5 rounded-[6px] bg-white/[0.04] text-white/90">Pricing</button>
                 <button onclick="toggleMobileNav(); goToSection('faq')" class="text-left px-3 py-2.5 rounded-[6px] bg-white/[0.04] text-white/90">FAQ</button>
-                <button onclick="toggleMobileNav(); openModal('joinMentorModal')" class="text-left px-3 py-2.5 rounded-[6px] bg-white/[0.04] text-white/90">Join Mentor</button>
+                <button onclick="toggleMobileNav(); openModal('joinMentorModal')" class="text-left px-3 py-2.5 rounded-[6px] bg-white/[0.04] text-white/90">Join as a Mentor</button>
                 <button onclick="toggleMobileNav(); openModal('checklistModal')" class="text-left px-3 py-2.5 rounded-[6px] bg-white/[0.04] text-white/90">Free Checklist</button>
             </div>
         </div>
@@ -939,26 +1023,30 @@
             </div>
 
             <!-- Upper Hero Headline + Subheadline + CTAs (Depth 0.25 Parallax) -->
-            <div data-scroll-depth="0.25" class="relative z-10 altiq-container flex flex-col items-center text-center pt-4 md:pt-8 gap-5 will-change-transform">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-[#1b191a]/80 backdrop-blur-md" style="animation: heroContentReveal 0.88s var(--ease-altiq) 0.35s both;">
-                    <span class="w-1.5 h-1.5 rounded-full bg-crimzon"></span>
-                    <span data-i18n="hero.kicker" class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#d8d2d3]">Introducing BTDT · Global Peer Mentorship</span>
+            <div id="heroUpperContent" data-scroll-depth="0.25" class="relative z-10 altiq-container flex flex-col items-center text-center pt-1 md:pt-3 gap-4 will-change-transform">
+                <div id="heroBrandH1" class="altiq-h1 text-[24px] sm:text-[38px] md:text-[50px] leading-[1.05] tracking-tight text-white whitespace-nowrap text-center"></div>
+
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/15 bg-[#1b191a]/80 backdrop-blur-md" style="animation: heroContentReveal 0.88s var(--ease-altiq) 0.25s both;">
+                    <span class="w-2 h-2 rounded-full bg-crimzon"></span>
+                    <span class="font-mono text-[11.5px] uppercase tracking-[0.08em] text-white/85 font-medium">30+ Campuses · 840+ Verified Seniors</span>
                 </div>
 
-                <h1 id="heroH1" class="altiq-h1 max-w-[980px]"></h1>
+                <h1 id="heroH1" class="altiq-h1 text-[24px] sm:text-[34px] md:text-[44px] leading-[1.1] text-white/90 max-w-[920px] mx-auto pt-1"></h1>
                 <script>
                     (function () {
-                        var h = document.getElementById('heroH1');
-                        if (!h) return;
-                        var text = "Find your student buddy before you move abroad";
-                        var i = 0;
-                        h.innerHTML = text.split(" ").map(function (w) {
-                            var chars = Array.from(w).map(function (ch) {
-                                var d = 340 + (i++) * 22;
-                                return '<span class="hero-char" style="animation-delay:' + d + 'ms">' + ch + '</span>';
-                            }).join("");
-                            return '<span class="inline-block whitespace-nowrap">' + chars + '</span>';
-                        }).join(" ");
+                        function sweepText(el, text, startDelay, step) {
+                            if (!el) return;
+                            var i = 0;
+                            el.innerHTML = text.split(" ").map(function (w) {
+                                var chars = Array.from(w).map(function (ch) {
+                                    var d = startDelay + (i++) * step;
+                                    return '<span class="hero-char" style="animation-delay:' + d + 'ms">' + ch + '</span>';
+                                }).join("");
+                                return '<span class="inline-block whitespace-nowrap">' + chars + '</span>';
+                            }).join(" ");
+                        }
+                        sweepText(document.getElementById('heroBrandH1'), "Been There, Done That", 220, 20);
+                        sweepText(document.getElementById('heroH1'), "Find your student buddy before you move abroad", 520, 18);
                     })();
                 </script>
 
@@ -1001,11 +1089,12 @@
                         </button>
                     </div>
                 </div>
+
             </div>
         </section>
 
         <!-- SECTION 2: UNIVERSITY LOGO MARQUEE + BENCHMARKS -->
-        <section id="marquee" class="py-16 md:py-20 border-t border-white/[0.06] bg-[#141213] overflow-hidden">
+        <section id="marquee" class="pt-14 pb-8 md:pt-16 md:pb-10 border-t border-white/[0.06] bg-[#141213] overflow-visible">
             <div class="altiq-container flex flex-col items-center gap-6">
                 <p data-i18n="marquee.title" class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8c8587] text-center reveal">
                     Trusted by incoming students across 30 global universities
@@ -1015,42 +1104,166 @@
                 </div>
 
                 <!-- Benchmark Bar -->
-                <div class="w-full max-w-[980px] grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 reveal">
-                    <div class="altiq-card p-5 flex items-center justify-between gap-4">
-                        <div>
-                            <p class="font-display text-[26px] font-extrabold text-white leading-none">€15–€100</p>
-                            <p class="font-mono text-[10.5px] uppercase tracking-wider text-[#8c8587] mt-2">Fixed Transparent Tiers</p>
+                <div class="w-full max-w-[1040px] grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 reveal">
+                    <div class="altiq-card p-4 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-display text-[22px] md:text-[24px] font-extrabold text-white leading-none whitespace-nowrap">€15–€100</p>
+                            <p class="font-mono text-[9.5px] uppercase tracking-wider text-[#8c8587] mt-2 whitespace-nowrap">Fixed Transparent Tiers</p>
                         </div>
-                        <span class="font-mono text-[10px] px-2 py-1 rounded bg-crimzon/15 text-crimzon border border-crimzon/40">NO RETAINERS</span>
+                        <span class="font-mono text-[9px] px-2 py-1 rounded bg-crimzon/15 text-crimzon border border-crimzon/40 whitespace-nowrap shrink-0">NO RETAINERS</span>
                     </div>
-                    <div class="altiq-card p-5 flex items-center justify-between gap-4">
-                        <div>
-                            <p class="font-display text-[26px] font-extrabold text-white leading-none">&lt; 2H</p>
-                            <p class="font-mono text-[10.5px] uppercase tracking-wider text-[#8c8587] mt-2">Verified Reply Window</p>
+                    <div class="altiq-card p-4 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-display text-[22px] md:text-[24px] font-extrabold text-white leading-none whitespace-nowrap">&lt; 2H</p>
+                            <p class="font-mono text-[9.5px] uppercase tracking-wider text-[#8c8587] mt-2 whitespace-nowrap">Verified Reply Window</p>
                         </div>
-                        <span class="font-mono text-[10px] px-2 py-1 rounded bg-[#4ade80]/10 text-[#4ade80] border border-[#4ade80]/30">LIVE LEDGER</span>
+                        <span class="font-mono text-[9px] px-2 py-1 rounded bg-[#4ade80]/10 text-[#4ade80] border border-[#4ade80]/30 whitespace-nowrap shrink-0">LIVE LEDGER</span>
                     </div>
-                    <div class="altiq-card p-5 flex items-center justify-between gap-4">
-                        <div>
-                            <p class="font-display text-[26px] font-extrabold text-white leading-none">14</p>
-                            <p class="font-mono text-[10.5px] uppercase tracking-wider text-[#8c8587] mt-2">Home Countries &amp; Languages</p>
+                    <div class="altiq-card p-4 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-display text-[22px] md:text-[24px] font-extrabold text-white leading-none whitespace-nowrap">14</p>
+                            <p class="font-mono text-[9.5px] uppercase tracking-wider text-[#8c8587] mt-2 whitespace-nowrap">Home Countries &amp; Languages</p>
                         </div>
-                        <span class="font-mono text-[10px] px-2 py-1 rounded bg-white/[0.06] text-[#d8d2d3] border border-white/10">STUDENT ID</span>
+                        <span class="font-mono text-[9px] px-2 py-1 rounded bg-white/[0.06] text-[#d8d2d3] border border-white/10 whitespace-nowrap shrink-0">STUDENT ID</span>
                     </div>
                 </div>
+
             </div>
         </section>
 
         <!-- SECTION 3: 2x2 ALTIQ BENTO FEATURES GRID -->
-        <section id="product" class="py-20 md:py-24 scroll-mt-24">
+        <!-- SECTION 2B: UNDER ALPHA TESTING — REAL IPHONE APP SCREENSHOTS (FLUSH PHONE FRAMES, SLIGHT SCROLL) -->
+        <section id="alpha-preview" class="pt-4 pb-6 md:pt-6 md:pb-8 bg-[#141213] overflow-visible relative">
+            <div class="altiq-container mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+                <div class="space-y-2.5">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-crimzon/40 bg-crimzon/10">
+                        <span class="w-1.5 h-1.5 rounded-full bg-crimzon animate-pulse"></span>
+                        <span class="font-mono text-[9.5px] uppercase tracking-[0.1em] text-crimzon font-semibold whitespace-nowrap">Under Alpha Testing · iPhone App Coming Very Soon</span>
+                    </div>
+                    <h2 class="altiq-h2">Real iOS build, live on device</h2>
+                    <p class="crimzon-body max-w-[540px]">Actual screenshots from our native SwiftUI iPhone app currently in closed alpha testing before App Store launch.</p>
+                </div>
+                <button onclick="openAppDemo('os_home')" class="altiq-btn-secondary shrink-0 self-start md:self-auto">
+                    <span class="btn-flip"><span>Try Interactive Preview →</span><span aria-hidden="true">Try Interactive Preview →</span></span>
+                </button>
+            </div>
+
+            <div class="altiq-container">
+                <div id="alphaScrollTrack" class="flex flex-wrap items-start justify-center gap-6 max-w-[960px] mx-auto will-change-transform transition-transform duration-200 ease-out">
+                    <button onclick="openAlphaPreview('./media/app-screenshots/login.png', '01 · Safe Auth & Log In')" class="relative hover:z-30 flex flex-col items-center gap-3 group cursor-pointer bg-transparent border-0 p-0">
+                        <div class="relative transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.32] group-hover:-translate-y-4 group-hover:drop-shadow-[0_32px_55px_rgba(255,90,46,0.28)]" style="width:186px;height:380px;">
+                            <div class="absolute top-0 left-0 origin-top-left" style="width:490px;height:1000px;transform:scale(0.38);">
+                                <div class="absolute overflow-hidden bg-black" style="left:25px;top:22px;width:440px;height:956px;border-radius:62px;">
+                                    <img src="./media/app-screenshots/login.png" alt="BTDT iOS Login Screen" class="w-full h-full object-cover object-top block" loading="lazy">
+                                </div>
+                                <img src="./media/ios27/bezel_iphone18promax_black_v2.png" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-20" />
+                            </div>
+                        </div>
+                        <span class="font-mono text-[12px] sm:text-[12.5px] font-medium text-white/80 group-hover:text-crimzon group-hover:scale-110 group-hover:translate-y-10 tracking-wide transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">01 · Safe Auth &amp; Log In</span>
+                    </button>
+                    <button onclick="openAlphaPreview('./media/app-screenshots/onboarding.png', '02 · Route & Stage Setup')" class="relative hover:z-30 flex flex-col items-center gap-3 group cursor-pointer bg-transparent border-0 p-0">
+                        <div class="relative transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.32] group-hover:-translate-y-4 group-hover:drop-shadow-[0_32px_55px_rgba(255,90,46,0.28)]" style="width:186px;height:380px;">
+                            <div class="absolute top-0 left-0 origin-top-left" style="width:490px;height:1000px;transform:scale(0.38);">
+                                <div class="absolute overflow-hidden bg-black" style="left:25px;top:22px;width:440px;height:956px;border-radius:62px;">
+                                    <img src="./media/app-screenshots/onboarding.png" alt="BTDT iOS Onboarding Screen" class="w-full h-full object-cover object-top block" loading="lazy">
+                                </div>
+                                <img src="./media/ios27/bezel_iphone18promax_black_v2.png" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-20" />
+                            </div>
+                        </div>
+                        <span class="font-mono text-[12px] sm:text-[12.5px] font-medium text-white/80 group-hover:text-crimzon group-hover:scale-110 group-hover:translate-y-10 tracking-wide transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">02 · Route &amp; Stage Setup</span>
+                    </button>
+                    <button onclick="openAlphaPreview('./media/app-screenshots/home.png', '03 · Student Home')" class="relative hover:z-30 flex flex-col items-center gap-3 group cursor-pointer bg-transparent border-0 p-0">
+                        <div class="relative transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.32] group-hover:-translate-y-4 group-hover:drop-shadow-[0_32px_55px_rgba(255,90,46,0.28)]" style="width:186px;height:380px;">
+                            <div class="absolute top-0 left-0 origin-top-left" style="width:490px;height:1000px;transform:scale(0.38);">
+                                <div class="absolute overflow-hidden bg-black" style="left:25px;top:22px;width:440px;height:956px;border-radius:62px;">
+                                    <img src="./media/app-screenshots/home.png" alt="BTDT iOS Home Dashboard" class="w-full h-full object-cover object-top block" loading="lazy">
+                                </div>
+                                <img src="./media/ios27/bezel_iphone18promax_black_v2.png" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-20" />
+                            </div>
+                        </div>
+                        <span class="font-mono text-[12px] sm:text-[12.5px] font-medium text-white/80 group-hover:text-crimzon group-hover:scale-110 group-hover:translate-y-10 tracking-wide transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">03 · Student Home</span>
+                    </button>
+                    <button onclick="openAlphaPreview('./media/app-screenshots/mentors.png', '04 · Verified Route Mentors')" class="relative hover:z-30 flex flex-col items-center gap-3 group cursor-pointer bg-transparent border-0 p-0">
+                        <div class="relative transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.32] group-hover:-translate-y-4 group-hover:drop-shadow-[0_32px_55px_rgba(255,90,46,0.28)]" style="width:186px;height:380px;">
+                            <div class="absolute top-0 left-0 origin-top-left" style="width:490px;height:1000px;transform:scale(0.38);">
+                                <div class="absolute overflow-hidden bg-black" style="left:25px;top:22px;width:440px;height:956px;border-radius:62px;">
+                                    <img src="./media/app-screenshots/mentors.png" alt="BTDT iOS Mentors Screen" class="w-full h-full object-cover object-top block" loading="lazy">
+                                </div>
+                                <img src="./media/ios27/bezel_iphone18promax_black_v2.png" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-20" />
+                            </div>
+                        </div>
+                        <span class="font-mono text-[12px] sm:text-[12.5px] font-medium text-white/80 group-hover:text-crimzon group-hover:scale-110 group-hover:translate-y-10 tracking-wide transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">04 · Verified Route Mentors</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Click-to-enlarge iPhone Lightbox -->
+            <div id="alphaLightbox" onclick="if(event.target===this)closeAlphaPreview()" class="hidden fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 opacity-0 transition-opacity duration-300 ease-out">
+                <div id="alphaLightboxCard" class="flex flex-col items-center gap-4 scale-90 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                    <div class="flex items-center justify-between w-full max-w-[304px]">
+                        <span id="alphaLightboxTitle" class="font-mono text-[12px] text-white"></span>
+                        <button onclick="closeAlphaPreview()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors">✕</button>
+                    </div>
+                    <div class="relative" style="width:304px;height:620px;">
+                        <div class="absolute top-0 left-0 origin-top-left" style="width:490px;height:1000px;transform:scale(0.62);">
+                            <div class="absolute overflow-hidden bg-black" style="left:25px;top:22px;width:440px;height:956px;border-radius:62px;">
+                                <img id="alphaLightboxImg" src="" alt="" class="w-full h-full object-cover object-top block">
+                            </div>
+                            <img src="./media/ios27/bezel_iphone18promax_black_v2.png" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-20" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script>
+                window.openAlphaPreview = function(src, title) {
+                    const box = document.getElementById('alphaLightbox');
+                    const card = document.getElementById('alphaLightboxCard');
+                    document.getElementById('alphaLightboxImg').src = src;
+                    document.getElementById('alphaLightboxTitle').textContent = title;
+                    box.classList.remove('hidden');
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            box.classList.remove('opacity-0');
+                            card.classList.remove('scale-90', 'opacity-0');
+                            card.classList.add('scale-100', 'opacity-100');
+                        });
+                    });
+                };
+                window.closeAlphaPreview = function() {
+                    const box = document.getElementById('alphaLightbox');
+                    const card = document.getElementById('alphaLightboxCard');
+                    box.classList.add('opacity-0');
+                    card.classList.remove('scale-100', 'opacity-100');
+                    card.classList.add('scale-90', 'opacity-0');
+                    setTimeout(() => box.classList.add('hidden'), 280);
+                };
+            </script>
+        </section>
+
+        <section id="product" class="pt-6 pb-10 md:pt-8 md:pb-12 scroll-mt-24">
             <span id="features" class="sr-only"></span>
             <div class="altiq-container">
-                <div class="text-center max-w-[760px] mx-auto mb-14 space-y-4 reveal">
+                <div class="text-center max-w-[760px] mx-auto mb-10 space-y-4 reveal">
                     <p class="altiq-eyebrow">Built for clarity</p>
                     <h2 class="altiq-h2">Built for real answers before you fly</h2>
                     <p class="crimzon-body max-w-[540px] mx-auto">
                         Housing reality, paperwork walkthroughs, and local Week-1 setup straight from seniors who moved from your home country first.
                     </p>
+                </div>
+
+                <!-- Founder's Note (Enlarged, directly below Built for real answers) -->
+                <div class="max-w-[1060px] mx-auto mb-12 altiq-card p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 reveal">
+                    <div class="space-y-3 max-w-[760px]">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-crimzon whitespace-nowrap">Founder's Note · Why BTDT Exists</span>
+                            <span class="iso-pill text-[9.5px] px-2.5 py-0.5 whitespace-nowrap">Built By Students Who Moved First</span>
+                        </div>
+                        <blockquote class="text-[19px] md:text-[22px] leading-[1.48] text-white font-medium">
+                            “Your acceptance letter should feel like pure pride — not staring at your ceiling at 2 AM wondering who to trust before you fly. We’re building BTDT so you always have one honest senior from home waiting on the other side.”
+                        </blockquote>
+                    </div>
+                    <button onclick="openStoryView()" class="altiq-btn-secondary shrink-0 self-start lg:self-center">
+                        <span class="btn-flip"><span>Read Our Story →</span><span aria-hidden="true">Read Our Story →</span></span>
+                    </button>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-[1060px] mx-auto">
@@ -1130,7 +1343,7 @@
                     </div>
 
                     <!-- Bento Card 3: 24-Bar Ember Chart (Fixed Pricing vs Agency Retainers) -->
-                    <div class="altiq-card altiq-card-hover p-6 flex flex-col justify-between gap-6 reveal">
+                    <div class="bento-coverage-card altiq-card altiq-card-hover p-6 flex flex-col justify-between gap-6 reveal">
                         <div class="altiq-well p-5 min-h-[252px] flex flex-col justify-between">
                             <div>
                                 <p class="font-mono text-[10.5px] uppercase tracking-wider text-[#8c8587]">Peer Session Coverage · 30 Campuses</p>
@@ -1168,8 +1381,8 @@
                         </div>
                     </div>
 
-                    <!-- Bento Card 4: Waveform & Live Protected Workspace Logs (Clickable -> App Demo) -->
-                    <div onclick="openAppDemo('os_home')" class="altiq-card altiq-card-hover cursor-pointer p-6 flex flex-col justify-between gap-6 reveal" style="transition-delay: 80ms;">
+                    <!-- Bento Card 4: Waveform & Live Protected Workspace Logs -->
+                    <div class="bento-tracks-card altiq-card altiq-card-hover p-6 flex flex-col justify-between gap-6 reveal" style="transition-delay: 80ms;">
                         <div class="altiq-well p-5 min-h-[252px] flex flex-col justify-between">
                             <div class="flex items-start justify-between">
                                 <div>
@@ -1193,19 +1406,19 @@
                                         <stop offset="100%" stop-color="#ff5a2e" stop-opacity="0" />
                                     </linearGradient>
                                 </defs>
-                                <path d="M0 36 C 50 35, 95 28, 140 24 C 190 20, 235 8, 285 16 C 320 22, 340 16, 360 12 L 360 54 L 0 54 Z" fill="url(#altiqWaveFill)" />
-                                <path d="M0 36 C 50 35, 95 28, 140 24 C 190 20, 235 8, 285 16 C 320 22, 340 16, 360 12" stroke="#ff5a2e" stroke-width="2" stroke-linecap="round" />
+                                <path class="wave-fill" d="M0 36 C 50 35, 95 28, 140 24 C 190 20, 235 8, 285 16 C 320 22, 340 16, 360 12 L 360 54 L 0 54 Z" fill="url(#altiqWaveFill)" />
+                                <path class="wave-line" d="M0 36 C 50 35, 95 28, 140 24 C 190 20, 235 8, 285 16 C 320 22, 340 16, 360 12" stroke="#ff5a2e" stroke-width="2" stroke-linecap="round" />
                             </svg>
 
                             <div class="font-mono text-[11px] space-y-1.5 text-[#8c8587]">
                                 <p class="flex justify-between"><span><span class="text-[#d8d2d3]">14:02</span> [GUARD] Blocked external phone number</span><span class="text-crimzon">SAFE</span></p>
                                 <p class="flex justify-between"><span><span class="text-[#d8d2d3]">14:04</span> [PASS] Boarding Pass #BTDT-4821 synced</span><span class="text-[#4ade80]">200</span></p>
-                                <p class="flex justify-between"><span><span class="text-[#d8d2d3]">14:05</span> [DEMO] Open iPhone 18 Pro Max preview</span><span class="text-white">TRY →</span></p>
+                                <p class="flex justify-between"><span><span class="text-[#d8d2d3]">14:05</span> [VERIFY] Student ID &amp; campus track confirmed</span><span class="text-[#4ade80]">OK</span></p>
                             </div>
                         </div>
                         <div class="space-y-2">
-                            <h3 class="altiq-h3">Protected Safe-Chat &amp; iOS Demo</h3>
-                            <p class="crimzon-body text-[14px]">Anti-scam guard auto-blocks external phone/email links. Click here to test our interactive iPhone 18 Pro Max demo.</p>
+                            <h3 class="altiq-h3">Protected Safe-Chat</h3>
+                            <p class="crimzon-body text-[14px]">Anti-scam guard auto-blocks external phone numbers, emails, and off-platform links.</p>
                         </div>
                     </div>
                 </div>
@@ -1213,10 +1426,10 @@
         </section>
 
         <!-- SECTION 4: LIVE INTERACTIVE ROUTE MATCHER (840+ VERIFIED PEERS) -->
-        <section id="find-match" class="py-20 md:py-24 border-y border-white/[0.06] bg-[#141213] scroll-mt-24 relative overflow-hidden">
+        <section id="find-match" class="pt-8 pb-10 md:pt-10 md:pb-12 border-y border-white/[0.06] bg-[#141213] scroll-mt-24 relative overflow-hidden">
             <div class="pricing-orb opacity-35" aria-hidden="true"></div>
             <div class="altiq-container relative z-[5]">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                     <div class="space-y-3">
                         <p class="altiq-eyebrow reveal">Find Your Match</p>
                         <h2 class="altiq-h2 reveal">Search your exact route</h2>
@@ -1260,8 +1473,8 @@
                     </div>
                 </div>
 
-                <!-- Live Suggested Route Matches -->
-                <div id="suggestedRouteWrap" class="space-y-4">
+                <!-- Live Suggested Route Matches (hidden until Suggest Matches is pressed) -->
+                <div id="suggestedRouteWrap" class="hidden space-y-4">
                     <div class="flex items-center justify-between">
                         <p id="suggestedRouteLabel" class="font-mono text-[12px] text-[#d8d2d3]">Suggested For Your Route</p>
                         <button onclick="openDirectoryFromMatcher()" class="font-mono text-[11.5px] text-crimzon hover:underline">See all matches in Directory →</button>
@@ -1272,14 +1485,14 @@
         </section>
 
         <!-- SECTION 5: 3-STEP GLOWING VERTICAL TIMELINE (ALTIQ STAGGERED SPINE) -->
-        <section id="how-it-works" class="py-24 relative overflow-hidden scroll-mt-24">
+        <section id="how-it-works" class="py-12 md:py-14 relative overflow-hidden scroll-mt-24">
             <div class="absolute inset-x-0 bottom-0 h-[260px] pointer-events-none overflow-hidden" aria-hidden="true">
                 <img src="./assets/altiq/images/mountain-near.png" alt="" class="mountain-layer mountain-near opacity-45" style="height: 82%; z-index: 1;">
                 <img src="./assets/altiq/images/mountain-fg.png" alt="" class="mountain-layer mountain-fg opacity-70" style="height: 55%; z-index: 2;">
                 <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#141213] to-transparent z-[3]"></div>
             </div>
             <div class="altiq-container relative z-[5]">
-                <div class="text-center max-w-[700px] mx-auto mb-16 space-y-4 reveal">
+                <div class="text-center max-w-[700px] mx-auto mb-10 space-y-3 reveal">
                     <p class="altiq-eyebrow">How it works</p>
                     <h2 class="altiq-h2">From admission to arrival week</h2>
                     <p class="crimzon-body">Your entire relocation pocketed in three clear steps — verified seniors, written receipts, and live app preview.</p>
@@ -1333,18 +1546,19 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </section>
 
-        <!-- SECTION 6: REAL STUDENT VOICES & FOUNDER'S NOTE -->
-        <section class="py-20 md:py-24 border-y border-white/[0.06] bg-[#141213]">
+        <!-- SECTION 6: REAL STUDENT VOICES (4 REVIEWS) -->
+        <section class="py-12 md:py-14 border-y border-white/[0.06] bg-[#141213]">
             <div class="altiq-container">
-                <div class="text-center max-w-[700px] mx-auto mb-14 space-y-4 reveal">
+                <div class="text-center max-w-[700px] mx-auto mb-8 space-y-3 reveal">
                     <p class="altiq-eyebrow">Real Student Voices</p>
                     <h2 class="altiq-h2">Students who landed calmer</h2>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[1100px] mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-[1140px] mx-auto">
                     <div class="altiq-card p-6 flex flex-col justify-between gap-6 reveal">
                         <div class="space-y-3">
                             <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-crimzon/15 text-crimzon border border-crimzon/30">VERIFIED DOCS · €100 PREP</span>
@@ -1400,66 +1614,22 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="altiq-card p-6 flex flex-col justify-between gap-6 reveal" style="transition-delay: 60ms;">
-                        <div class="space-y-3">
-                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-crimzon/15 text-crimzon border border-crimzon/30">REPLY &lt; 2H · TORONTO</span>
-                            <p class="text-[15px] leading-relaxed text-[#d8d2d3]">“Zero guesswork. My mentor from Ho Chi Minh City broke down real Toronto winter rent, tax numbers, and which electives drained GPA.”</p>
-                        </div>
-                        <div class="flex items-center gap-3 pt-2 border-t border-white/[0.06]">
-                            <img src="./media/avatar-5.jpg" alt="Minh Nguyễn" class="w-10 h-10 rounded-[8px] object-cover shrink-0 border border-white/10">
-                            <div>
-                                <p class="text-[13.5px] font-semibold text-white">Minh Nguyễn</p>
-                                <p class="font-mono text-[10.5px] uppercase text-[#8c8587]">VN · University of Toronto</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="altiq-card p-6 flex flex-col justify-between gap-6 reveal" style="transition-delay: 120ms;">
-                        <div class="space-y-3">
-                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#4ade80]/10 text-[#4ade80] border border-[#4ade80]/30">HOUSING CLARITY · UVA</span>
-                            <p class="text-[15px] leading-relaxed text-[#d8d2d3]">“Navigating Amsterdam student lotteries and municipal registration felt calm once I spoke openly with a Korean senior at UvA.”</p>
-                        </div>
-                        <div class="flex items-center gap-3 pt-2 border-t border-white/[0.06]">
-                            <img src="./media/avatar-6.jpg" alt="Jisoo Kim" class="w-10 h-10 rounded-[8px] object-cover shrink-0 border border-white/10">
-                            <div>
-                                <p class="text-[13.5px] font-semibold text-white">Jisoo Kim</p>
-                                <p class="font-mono text-[10.5px] uppercase text-[#8c8587]">KR · University of Amsterdam</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Founder's Note Bridge -->
-                <div class="max-w-[1100px] mx-auto mt-8 altiq-card p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 reveal">
-                    <div class="space-y-2.5 max-w-[740px]">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-crimzon">Founder's Note · Why BTDT Exists</span>
-                            <span class="iso-pill">Built By Students Who Moved First</span>
-                        </div>
-                        <blockquote class="text-[17px] md:text-[19px] leading-[1.45] text-white font-medium">
-                            “Your acceptance letter should feel like pure pride — not staring at your ceiling at 2 AM wondering who to trust before you fly. We’re building BTDT so you always have one honest senior from home waiting on the other side.”
-                        </blockquote>
-                    </div>
-                    <button onclick="openStoryView()" class="altiq-btn-secondary shrink-0 self-start lg:self-center">
-                        <span class="btn-flip"><span>Read Our Story →</span><span aria-hidden="true">Read Our Story →</span></span>
-                    </button>
                 </div>
             </div>
         </section>
 
         <!-- SECTION 7: TRANSPARENT PRICING + PRIVACY + ARRIVAL KIT -->
-        <section id="pricing" class="py-20 md:py-24 scroll-mt-24 relative overflow-hidden">
+        <section id="pricing" class="py-12 md:py-14 scroll-mt-24 relative overflow-hidden">
             <div class="pricing-orb" aria-hidden="true"></div>
             <div class="altiq-container relative z-[5]">
-                <div class="text-center max-w-[660px] mx-auto mb-10 space-y-4 reveal">
+                <div class="text-center max-w-[660px] mx-auto mb-6 space-y-3 reveal">
                     <p class="altiq-eyebrow">Transparent Pricing</p>
                     <h2 class="altiq-h2">Pay for clarity, not retainers</h2>
                     <p class="crimzon-body">One fixed session fee instead of €2,000+ middleman agency commissions — every written checklist stays yours forever.</p>
                 </div>
 
                 <!-- Airport Meet & Greet Switch -->
-                <div class="flex flex-col items-center gap-2 mb-12 reveal">
+                <div class="flex flex-col items-center gap-2 mb-8 reveal">
                     <div class="flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-[#1b191a]">
                         <span id="pLabelLeft" class="font-mono text-[11.5px] text-white transition-colors">Text-First Only</span>
                         <button id="airportSwitch" role="switch" aria-checked="false" onclick="togglePricingAirport()" class="crimzon-switch" aria-label="Toggle Airport Meet and Greet Add-on">
@@ -1470,80 +1640,69 @@
                     <p class="font-mono text-[11px] text-[#8c8587]">Transparent fixed pricing · Incoming student pays all ride &amp; transit costs</p>
                 </div>
 
-                <!-- 3-Column Pricing Grid (Altiq Card Hierarchy + Popular Center Card) -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-[1060px] mx-auto items-stretch">
-                    <!-- Tier 1: €15 -->
-                    <div class="altiq-card p-7 flex flex-col justify-between gap-8 reveal">
-                        <div class="space-y-6">
-                            <div>
-                                <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8c8587]">Async Q&amp;A Pass</p>
-                                <div class="flex items-baseline gap-2 mt-3">
-                                    <h2 id="price1" class="altiq-price">€15</h2>
-                                    <span class="font-mono text-[12px] text-[#8c8587]">/ 24h async chat</span>
-                                </div>
-                                <p class="crimzon-body text-[14px] mt-3">No stressful timer — submit your top questions &amp; get detailed answers.</p>
+                <!-- 4-Column Compact Pricing Boxes -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-[1140px] mx-auto items-stretch">
+                    <!-- Box 1: €15 -->
+                    <div class="altiq-card p-5 flex flex-col justify-between gap-5 reveal">
+                        <div class="space-y-3">
+                            <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8c8587]">Async Q&amp;A Pass</p>
+                            <div class="flex items-baseline gap-1.5">
+                                <h2 id="price1" class="altiq-price" style="font-size:28px;">€15</h2>
+                                <span class="font-mono text-[11px] text-[#8c8587]">/ 24h chat</span>
                             </div>
-                            <button onclick="pickTierAndBrowse(15)" class="altiq-btn-secondary w-full">
-                                <span class="btn-flip"><span>Get Started</span><span aria-hidden="true">Get Started</span></span>
-                            </button>
-                            <ul class="space-y-2.5 pt-4 border-t border-white/[0.07] text-[13.5px] text-[#d8d2d3]">
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>Submit top 3 questions before starting</span></li>
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>24-hour relaxed async follow-up chat</span></li>
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>Real rent &amp; monthly budget guide</span></li>
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>Permanent saved Q&amp;A transcript</span></li>
-                            </ul>
+                            <p class="text-[12.5px] text-[#a39c9e] leading-snug">Submit top 3 questions &amp; get detailed async answers + rent guide.</p>
                         </div>
+                        <button onclick="pickTierAndBrowse(15)" class="altiq-btn-secondary w-full py-2 text-[12px]">
+                            <span class="btn-flip"><span>Get Started</span><span aria-hidden="true">Get Started</span></span>
+                        </button>
                     </div>
 
-                    <!-- Tier 2: €25 (Popular Elevated Center Card · Depth 1.10) -->
-                    <div data-scroll-depth="1.10" class="will-change-transform flex">
-                    <div class="pricing-pro-card rounded-[14px] p-7 w-full flex flex-col justify-between gap-8 reveal" style="transition-delay: 80ms;">
-                        <div class="space-y-6">
-                            <div>
-                                <div class="flex items-center justify-between gap-2">
-                                    <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#d8d2d3]">1-on-1 Call + Checklist</p>
-                                    <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-crimzon text-white font-semibold">Popular</span>
-                                </div>
-                                <div class="flex items-baseline gap-2 mt-3">
-                                    <h2 id="price2" class="altiq-price">€25</h2>
-                                    <span class="font-mono text-[12px] text-[#a39c9e]">/ 25 min call</span>
-                                </div>
-                                <p class="crimzon-body text-[14px] text-[#d8d2d3] mt-3">Talk face-to-face + get a custom written landing checklist.</p>
+                    <!-- Box 2: €25 (Popular) -->
+                    <div class="pricing-pro-card rounded-[14px] p-5 flex flex-col justify-between gap-5 reveal" style="transition-delay: 60ms;">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-1">
+                                <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#d8d2d3]">1-on-1 Call</p>
+                                <span class="font-mono text-[9px] uppercase px-2 py-0.5 rounded bg-crimzon text-white font-semibold">Popular</span>
                             </div>
-                            <button onclick="pickTierAndBrowse(25)" class="altiq-btn-primary w-full">
-                                <span class="btn-flip"><span>Get Started</span><span aria-hidden="true">Get Started</span></span>
-                            </button>
-                            <ul class="space-y-2.5 pt-4 border-t border-white/10 text-[13.5px] text-[#d8d2d3]">
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>Pre-call question form (mentor prepares first)</span></li>
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>25-min voice/video call — zero frantic typing</span></li>
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>Housing lease &amp; deposit safety check</span></li>
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>Written post-call checklist + Boarding Pass</span></li>
-                            </ul>
+                            <div class="flex items-baseline gap-1.5">
+                                <h2 id="price2" class="altiq-price" style="font-size:28px;">€25</h2>
+                                <span class="font-mono text-[11px] text-[#a39c9e]">/ 25 min</span>
+                            </div>
+                            <p class="text-[12.5px] text-[#d8d2d3] leading-snug">Live voice/video call, lease safety check &amp; custom landing checklist.</p>
                         </div>
-                    </div>
+                        <button onclick="pickTierAndBrowse(25)" class="altiq-btn-primary w-full py-2 text-[12px]">
+                            <span class="btn-flip"><span>Get Started</span><span aria-hidden="true">Get Started</span></span>
+                        </button>
                     </div>
 
-                    <!-- Tier 3: €80–€100 -->
-                    <div class="altiq-card p-7 flex flex-col justify-between gap-8 reveal" style="transition-delay: 160ms;">
-                        <div class="space-y-6">
-                            <div>
-                                <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8c8587]">Full Arrival Concierge</p>
-                                <div class="flex items-baseline gap-2 mt-3 flex-wrap">
-                                    <h2 id="price3" class="altiq-price whitespace-nowrap" style="font-size: clamp(24px, 2.3vw, 31px);">€80–€100</h2>
-                                    <span class="font-mono text-[12px] text-[#8c8587] whitespace-nowrap">/ Weeks 1–2</span>
-                                </div>
-                                <p class="crimzon-body text-[14px] mt-3">Complete paperwork walkthrough &amp; local setup after touchdown.</p>
+                    <!-- Box 3: €80–€100 -->
+                    <div class="altiq-card p-5 flex flex-col justify-between gap-5 reveal" style="transition-delay: 120ms;">
+                        <div class="space-y-3">
+                            <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8c8587]">Arrival Concierge</p>
+                            <div class="flex items-baseline gap-1.5">
+                                <h2 id="price3" class="altiq-price whitespace-nowrap" style="font-size:25px;">€80–€100</h2>
+                                <span class="font-mono text-[11px] text-[#8c8587] whitespace-nowrap">/ Wks 1–2</span>
                             </div>
-                            <button onclick="pickTierAndBrowse(100)" class="altiq-btn-secondary w-full">
-                                <span class="btn-flip"><span>Get Started</span><span aria-hidden="true">Get Started</span></span>
-                            </button>
-                            <ul class="space-y-2.5 pt-4 border-t border-white/[0.07] text-[13.5px] text-[#d8d2d3]">
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>Pre-arrival document formatting walkthrough</span></li>
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>City hall registration, tax ID &amp; local bank setup</span></li>
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>14 days of dedicated async mentor chat</span></li>
-                                <li class="flex items-center gap-2.5"><span class="text-crimzon font-mono">✓</span><span>Optional +€40 Airport Meet &amp; Greet</span></li>
-                            </ul>
+                            <p class="text-[12.5px] text-[#a39c9e] leading-snug">City registration, bank setup, document review &amp; 14-day chat.</p>
                         </div>
+                        <button onclick="pickTierAndBrowse(100)" class="altiq-btn-secondary w-full py-2 text-[12px]">
+                            <span class="btn-flip"><span>Get Started</span><span aria-hidden="true">Get Started</span></span>
+                        </button>
+                    </div>
+
+                    <!-- Box 4: +€40 Airport Meet & Greet -->
+                    <div class="altiq-card p-5 flex flex-col justify-between gap-5 reveal" style="transition-delay: 180ms;">
+                        <div class="space-y-3">
+                            <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8c8587]">Airport Add-On</p>
+                            <div class="flex items-baseline gap-1.5">
+                                <h2 class="altiq-price whitespace-nowrap" style="font-size:28px;">+€40</h2>
+                                <span class="font-mono text-[11px] text-[#8c8587] whitespace-nowrap">/ pickup</span>
+                            </div>
+                            <p class="text-[12.5px] text-[#a39c9e] leading-snug">Meet at arrivals, local SIM &amp; transit card setup straight to your dorm.</p>
+                        </div>
+                        <button onclick="pickTierAndBrowse(100)" class="altiq-btn-secondary w-full py-2 text-[12px]">
+                            <span class="btn-flip"><span>Add Pickup</span><span aria-hidden="true">Add Pickup</span></span>
+                        </button>
                     </div>
                 </div>
 
@@ -1566,7 +1725,7 @@
                 </div>
 
                 <!-- Arrival Kit (Coming Soon) -->
-                <div id="arrival-kit" class="max-w-[1060px] mx-auto pt-14 mt-14 border-t border-white/[0.08] space-y-6 scroll-mt-24">
+                <div id="arrival-kit" class="max-w-[1140px] mx-auto pt-10 mt-10 border-t border-white/[0.08] space-y-6 scroll-mt-24">
                     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                         <div class="space-y-2">
                             <p class="altiq-eyebrow">Arrival Kit (Coming Soon)</p>
@@ -1582,9 +1741,9 @@
         </section>
 
         <!-- SECTION 8: FAQ ACCORDION (ALTIQ CENTERED SINGLE-COLUMN STYLE) -->
-        <section id="faq" class="py-20 md:py-24 border-t border-white/[0.06] scroll-mt-24">
+        <section id="faq" class="py-12 md:py-14 border-t border-white/[0.06] scroll-mt-24">
             <div class="altiq-container max-w-[780px]">
-                <div class="text-center mb-12 space-y-3 reveal">
+                <div class="text-center mb-8 space-y-3 reveal">
                     <p class="altiq-eyebrow">FAQ</p>
                     <h2 class="altiq-h2">Questions, answered</h2>
                 </div>
@@ -1631,6 +1790,7 @@
                         <div class="faq-grid"><div class="faq-inner"><p class="text-[14.5px] leading-relaxed text-[#a39c9e] pt-4">Yes. Any university worldwide can join via Enroll University in our Directory or Footer, immediately opening chapters across all 14 home countries.</p></div></div>
                     </div>
                 </div>
+
             </div>
         </section>
 
@@ -1641,13 +1801,13 @@
                 <div class="altiq-card max-w-[740px] mx-auto p-8 md:p-12 text-center space-y-6 reveal-scale">
                     <h2 class="altiq-h2">Land with clarity</h2>
                     <p class="crimzon-body max-w-[460px] mx-auto">
-                        Get your free personalized country-to-campus arrival checklist or test our interactive iPhone 18 Pro Max app demo before you fly.
+                        Get launch updates and early access when BTDT goes live at your destination campus.
                     </p>
 
-                    <form onsubmit="event.preventDefault(); openChecklistWithEmail();" class="flex flex-col sm:flex-row items-stretch justify-center gap-3 max-w-[500px] mx-auto pt-2">
+                    <form onsubmit="event.preventDefault(); const inp = document.getElementById('edgeEmailInput'); if(inp && inp.value){ if(window.showToast) showToast('Thanks! We will notify ' + inp.value + ' at launch.'); inp.value = ''; }" class="flex flex-col sm:flex-row items-stretch justify-center gap-3 max-w-[500px] mx-auto pt-2">
                         <input id="edgeEmailInput" type="email" required placeholder="you@university.edu" class="flex-1 bg-[#0f0e0f] border border-white/10 rounded-[6px] px-4 py-3 font-mono text-[12.5px] text-white placeholder:text-white/35 focus:outline-none focus:border-crimzon">
                         <button type="submit" class="altiq-btn-primary shrink-0">
-                            <span class="btn-flip"><span>Get Free Checklist</span><span aria-hidden="true">Get Free Checklist</span></span>
+                            <span class="btn-flip"><span>Get Launch Updates</span><span aria-hidden="true">Get Launch Updates</span></span>
                         </button>
                     </form>
 
@@ -1666,11 +1826,9 @@
                         <button onclick="openDirectoryView()" class="altiq-btn-secondary text-[11px] py-2 px-4">
                             <span class="btn-flip"><span>Browse 840+ Peers →</span><span aria-hidden="true">Browse 840+ Peers →</span></span>
                         </button>
-                        <button onclick="openAppDemo('os_home')" class="altiq-btn-secondary text-[11px] py-2 px-4">
-                            <span class="btn-flip"><span>Launch iPhone Demo →</span><span aria-hidden="true">Launch iPhone Demo →</span></span>
-                        </button>
                     </div>
                 </div>
+
             </div>
         </section>
     </main>
@@ -1897,7 +2055,7 @@
                 <div id="iphone18pmWrap" class="relative z-[5]" style="width:320px; height:653px; will-change:transform;">
                     <div id="iphone18pmChassis" class="absolute top-0 left-0 origin-top-left" style="width:490px; height:1000px; transform:translate3d(0,0,0) scale(0.653); will-change:transform;">
                         <div class="absolute overflow-hidden bg-black" style="left:25px; top:22px; width:440px; height:956px; border-radius:62px;">
-                            <iframe id="iosDemoFrame" src="./ios-phone.html?v=20261129_v6" class="w-full h-full border-0 bg-black" title="BTDT iPhone 18 Pro Max"></iframe>
+                            <iframe id="iosDemoFrame" src="./ios-phone.html?v=20261201_5" class="w-full h-full border-0 bg-black" title="BTDT iPhone 18 Pro Max"></iframe>
                         </div>
                         <img src="./media/ios27/bezel_iphone18promax_black_v2.png" alt="iPhone 18 Pro Max Hardware Frame" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-20" />
                     </div>
@@ -2191,8 +2349,11 @@
         </div>
     </div>
 
-    <script src="./translations.js?v=20261130_altiq"></script>
+    <script src="./translations.js?v=20261201_10"></script>
     <script src="./peers-data.js?v=20261130_altiq"></script>
-    <script src="./app-logic.js?v=20261130_altiq"></script>
+    <script src="./app-logic.js?v=20261201_21"></script>
+    <style id="btdtDynamicFontStyle">
+        .altiq-h1, .altiq-h2, .altiq-h3, .altiq-h3-lg, .font-display, h1, h2, h3 { font-weight: 400 !important; }
+    </style>
 </body>
 </html>

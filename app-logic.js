@@ -159,27 +159,33 @@
   }
 
   function renderCampusSurfaces() {
-    const marqueeHtml = S.universities.map((u) => {
-      const font1 = u.lockupFont1 || u.brandStyle || `font-family:${u.font || "var(--font-display)"}; font-weight:700;`;
-      const font2 = u.lockupFont2 || u.brandStyle || `font-family:${u.font || "var(--font-display)"}; font-weight:600;`;
-      const line1 = u.lockupLine1 || u.name;
-      const line2 = u.lockupLine2 || `${u.city} · ${u.iso}`;
+    const hiddenFromMarquee = new Set(["uva", "melbourne", "uw", "uwr", "lse", "lmu", "delft", "imperial"]);
+    const extraMarqueeUnis = [
+      { id: "ucl", name: "University College London", shortName: "UCL", city: "London", country: "United Kingdom" },
+      { id: "cornell", name: "Cornell University", shortName: "Cornell", city: "Ithaca", country: "United States" }
+    ];
+    const baseUnis = S.universities.filter(u => !hiddenFromMarquee.has(u.id));
+    const marqueeUnis = baseUnis.slice(0, 5).concat(extraMarqueeUnis, baseUnis.slice(5));
+    const pngIds = new Set(["kuleuven", "manchester"]);
+    const marqueeHtml = marqueeUnis.map((u, idx) => {
       const safeName = u.name.replace(/'/g, "\\'");
+      const ext = pngIds.has(u.id) ? "png" : "svg";
+      const uniPeers = S.peers.filter(p => p.uniId === u.id || p.university === u.name);
+      const totalMentors = uniPeers.length > 0 ? uniPeers.length * 9 + (idx % 7) : 18 + (idx % 11);
+      const onlineMentors = Math.max(2, Math.floor(totalMentors / 4));
+      const logoGlow = (u.id === "unibo")
+        ? "drop-shadow-[0_0_14px_rgba(255,90,46,0.68)] brightness-125"
+        : "drop-shadow-[0_0_9px_rgba(255,90,46,0.38)]";
       return `
-      <div onclick="if(!window.getSelection()?.toString()) openDirectoryForUni('${safeName}')" class="inline-flex items-center gap-3.5 px-4 py-2.5 rounded-[12px] bg-[#1b191a]/90 hover:bg-[#232022] border border-white/10 hover:border-crimzon/50 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.4)] hover:shadow-[0_4px_20px_rgba(255,90,46,0.22)] transition-all duration-200 shrink-0 group select-text cursor-pointer hover:scale-[1.02]">
-        <div class="w-11 h-11 rounded-[9px] bg-white flex items-center justify-center p-1.5 shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-          <img src="./media/unis/${u.id}.svg" alt="${u.shortName} emblem" class="max-h-full max-w-full object-contain" />
+      <div onclick="if(!window.getSelection()?.toString()) openDirectoryForUni('${safeName}')" class="uni-marquee-item relative inline-flex items-center gap-3.5 px-5 py-2 shrink-0 group cursor-pointer opacity-90 hover:opacity-100">
+        <div class="uni-hover-pill absolute -top-8 left-1/2 whitespace-nowrap px-2.5 py-1 rounded-full bg-[#1b191a]/95 border border-crimzon/45 shadow-xl flex items-center gap-2 z-40">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>
+          <span class="font-mono text-[10px] text-white font-medium">${totalMentors} mentors · <span class="text-[#4ade80]">${onlineMentors} online</span></span>
         </div>
-        <div class="flex flex-col text-left select-text min-w-0 justify-center">
-          <span class="text-white leading-tight select-text whitespace-nowrap" style="${font1}">
-            ${line1}
-          </span>
-          <span class="text-white/85 leading-tight select-text whitespace-nowrap mt-0.5" style="${font2}">
-            ${line2}
-          </span>
-          <span class="text-[9.5px] font-mono text-white/50 tracking-wider uppercase select-text mt-1">
-            ${u.city} · ${u.iso}
-          </span>
+        <img src="./media/unis-web/${u.id}.${ext}" alt="${u.shortName} emblem" class="h-11 w-auto max-w-[54px] object-contain shrink-0 ${logoGlow}" />
+        <div class="flex flex-col text-left drop-shadow-[0_0_12px_rgba(255,90,46,0.28)]">
+          <span class="text-[14px] font-medium text-white/95 group-hover:text-white whitespace-nowrap leading-tight transition-colors" style="text-shadow: 0 0 16px rgba(255, 90, 46, 0.32);">${u.name}</span>
+          <span class="text-[10px] font-mono text-white/55 uppercase tracking-wider whitespace-nowrap mt-0.5">${u.city} · ${u.country}</span>
         </div>
       </div>
     `;
@@ -191,6 +197,8 @@
         track.dataset.touchBound = "1";
         const pauseTrack = () => { track.style.animationPlayState = "paused"; };
         const playTrack = () => { track.style.animationPlayState = "running"; };
+        track.addEventListener("mouseenter", pauseTrack);
+        track.addEventListener("mouseleave", playTrack);
         track.addEventListener("touchstart", pauseTrack, { passive: true });
         track.addEventListener("touchend", playTrack, { passive: true });
         track.addEventListener("touchcancel", playTrack, { passive: true });
@@ -291,7 +299,6 @@
     const unis = dest === "all" ? S.universities : S.universities.filter((u) => u.country === dest);
     mu.innerHTML = unis.map((u) => `<option value="${u.name}">[${u.iso}] ${u.name}</option>`).join("");
     if (unis.some((u) => u.name === prev)) mu.value = prev;
-    renderSuggestedRouteMatches();
   }
 
   function peerCardMarkup(p, idx = 0) {
@@ -350,6 +357,8 @@
       return true;
     }).sort((a, b) => b.aura - a.aura);
 
+    const wrap = document.getElementById("suggestedRouteWrap");
+    if (wrap) wrap.classList.remove("hidden");
     const grid = document.getElementById("suggestedRouteGrid");
     const label = document.getElementById("suggestedRouteLabel");
     if (!grid || !label) return;
@@ -1192,20 +1201,9 @@
     const header = document.getElementById("altiqHeader");
     if (header) {
       const isLanding = currentView === "landing";
-      const isScrolled = scrollY > 36 || !isLanding;
+      const isScrolled = isLanding && scrollY > 36;
       header.classList.toggle("is-scrolled", isScrolled);
-
-      const dropdownOpen = !document.getElementById("campusesDropdownMenu")?.classList.contains("hidden");
-      const mobileOpen = !document.getElementById("mobileNav")?.classList.contains("hidden");
-      const delta = scrollY - lastNavScrollY;
-
-      if (!isLanding || scrollY <= 120 || dropdownOpen || mobileOpen) {
-        header.classList.remove("is-hidden");
-      } else if (delta > 3.5) {
-        header.classList.add("is-hidden");
-      } else if (delta < -3.5) {
-        header.classList.remove("is-hidden");
-      }
+      header.classList.remove("is-hidden");
       lastNavScrollY = scrollY;
     }
 
@@ -1240,6 +1238,24 @@
           el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
         }
       });
+    }
+
+    const heroUpper = document.getElementById("heroUpperContent");
+    if (heroUpper && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const p = Math.max(0, Math.min(1, scrollY / 420));
+      heroUpper.style.opacity = (1 - p).toFixed(3);
+      heroUpper.style.transform = `translate3d(0, ${(p * -36).toFixed(1)}px, 0) scale(${(1 - p * 0.06).toFixed(4)})`;
+    }
+
+    const alphaTrack = document.getElementById("alphaScrollTrack");
+    if (alphaTrack && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const rect = alphaTrack.parentElement.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      if (rect.top < vh && rect.bottom > 0) {
+        const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+        const shift = -progress * 45;
+        alphaTrack.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+      }
     }
 
     const beamFill = document.getElementById("timelineBeamFill");
@@ -1421,6 +1437,42 @@
 
     // Keep observing permanently — do NOT unobserve so scroll-up can retrigger
     document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-watermark, .rv-words-group").forEach((el) => io.observe(el));
+
+    // Anticipate scroll-back and replay Hero headline & banner faster
+    const heroSec = document.getElementById("heroSection");
+    if (heroSec) {
+      let heroLeft = false;
+      let prevY = window.scrollY;
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        const goingUp = y < prevY;
+        prevY = y;
+        if (y > 480) {
+          heroLeft = true;
+        } else if (heroLeft && goingUp && y < 440) {
+          heroLeft = false;
+          const brand = document.getElementById("heroBrandH1");
+          const h1 = document.getElementById("heroH1");
+          [brand, h1].forEach((el) => {
+            if (!el) return;
+            const html = el.innerHTML;
+            el.innerHTML = "";
+            void el.offsetWidth;
+            el.innerHTML = html;
+            el.querySelectorAll(".hero-char").forEach((c, idx) => {
+              c.style.animationDelay = `${Math.min(idx * 9, 260)}ms`;
+              c.style.animationDuration = "0.45s";
+            });
+          });
+          heroSec.querySelectorAll("[style*='heroContentReveal'], [style*='statRise']").forEach((el, idx) => {
+            el.style.animation = "none";
+            void el.offsetWidth;
+            const name = idx < 3 ? "heroContentReveal" : "statRise";
+            el.style.animation = `${name} 0.48s var(--ease-altiq) ${idx * 45}ms both`;
+          });
+        }
+      }, { passive: true });
+    }
   }
 
   // Boot
