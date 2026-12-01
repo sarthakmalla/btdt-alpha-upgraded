@@ -148,10 +148,10 @@
 
         .altiq-eyebrow, .crimzon-eyebrow {
             font-family: var(--font-mono);
-            font-size: 11px;
-            font-weight: 500;
+            font-size: 13.5px;
+            font-weight: 600;
             line-height: 1.4;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--accent);
         }
@@ -262,7 +262,7 @@
             letter-spacing: 0.04em;
             text-transform: uppercase;
             color: #a39c9e;
-            transition: color 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: color 0.24s ease, transform 0.24s var(--ease-spring);
             cursor: pointer;
             white-space: nowrap;
         }
@@ -275,16 +275,14 @@
             height: 1.5px;
             background: #ff5a2e;
             transform: translateX(-50%);
-            transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-            opacity: 0;
+            transition: width 0.25s var(--ease-spring);
         }
         .altiq-nav-link:hover, .altiq-nav-link.active {
             color: #ffffff;
-            transform: translateY(-1px);
+            transform: translateY(-1.5px);
         }
         .altiq-nav-link:hover::after, .altiq-nav-link.active::after {
             width: 100%;
-            opacity: 1;
         }
 
         /* ================================================================== */
@@ -1252,15 +1250,16 @@
                 </div>
 
                 <!-- Founder's Note (Enlarged, directly below Built for real answers) -->
-                <div class="max-w-[1060px] mx-auto mb-12 altiq-card p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 reveal">
-                    <div class="space-y-3 max-w-[760px]">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-crimzon whitespace-nowrap">Founder's Note · Why BTDT Exists</span>
+                <div class="max-w-[1060px] mx-auto mb-12 altiq-card border-crimzon/35 bg-gradient-to-br from-crimzon/[0.08] via-[#1b191a] to-[#1b191a] p-8 md:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 reveal">
+                    <div class="space-y-3.5 max-w-[780px]">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="altiq-eyebrow whitespace-nowrap">Founder's Note · Why BTDT Exists</span>
                             <span class="iso-pill text-[9.5px] px-2.5 py-0.5 whitespace-nowrap">Built By Students Who Moved First</span>
                         </div>
-                        <blockquote class="text-[19px] md:text-[22px] leading-[1.48] text-white font-medium">
-                            “Your acceptance letter should feel like pure pride — not staring at your ceiling at 2 AM wondering who to trust before you fly. We’re building BTDT so you always have one honest senior from home waiting on the other side.”
+                        <blockquote class="text-[21px] md:text-[24px] leading-[1.44] text-white font-medium">
+                            “When I moved abroad to study, nobody warned me about the quiet panic of landing with two suitcases, a dead SIM, and a hundred tiny questions I didn’t want to ask in giant group chats. I built BTDT so you never have to figure it out alone — someone from home, speaking your language, who already walked your exact campus is right here waiting for you.”
                         </blockquote>
+                        <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#a39c9e] pt-1">— Sarthak Malla · Founder, BTDT</p>
                     </div>
                     <button onclick="openStoryView()" class="altiq-btn-secondary shrink-0 self-start lg:self-center">
                         <span class="btn-flip"><span>Read Our Story →</span><span aria-hidden="true">Read Our Story →</span></span>
@@ -1743,9 +1742,9 @@
 
         <!-- SECTION 8: FAQ ACCORDION (ALTIQ CENTERED SINGLE-COLUMN STYLE) -->
         <section id="faq" class="py-12 md:py-14 border-t border-white/[0.06] scroll-mt-24">
-            <div class="altiq-container max-w-[780px]">
+            <div class="altiq-container max-w-[820px]">
                 <div class="text-center mb-8 space-y-3 reveal">
-                    <p class="altiq-eyebrow">FAQ</p>
+                    <p class="altiq-eyebrow" style="font-size:15.5px;">FAQ</p>
                     <h2 class="altiq-h2">Questions, answered</h2>
                 </div>
 
