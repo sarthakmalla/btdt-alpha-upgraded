@@ -1289,8 +1289,8 @@
       const dt = Math.min(0.04, Math.max(0.001, (now - scrollState.lastT) / 1000));
       scrollState.lastT = now;
       scrollState.targetY = Math.max(0, Math.min(maxScrollY(), scrollState.targetY));
-      // Tuned Lenis-equivalent exponential damping for glassy 120Hz/240Hz inertia
-      const alpha = 1 - Math.exp(-8.5 * dt);
+      // Tuned 240Hz-grade exponential damping for calm, silky inertia
+      const alpha = 1 - Math.exp(-5.6 * dt);
       scrollState.currentY += (scrollState.targetY - scrollState.currentY) * alpha;
       const diff = Math.abs(scrollState.targetY - scrollState.currentY);
       if (diff < 0.08) {
@@ -1337,7 +1337,7 @@
       if (e.target instanceof Element && e.target.closest("[data-lenis-prevent], select, textarea, iframe, #navCampusesList, #workspaceCampusList")) return;
 
       const unit = e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? window.innerHeight : 1;
-      const dy = e.deltaY * unit;
+      const dy = e.deltaY * unit * 0.68;
       if (Math.abs(dy) < 0.05) return;
 
       e.preventDefault();
