@@ -1381,6 +1381,7 @@
   }
 
   function initWordReveals() {
+    if ((localStorage.getItem("btdt_user_lang") || "en") !== "en") return;
     const targets = document.querySelectorAll('#landingView .altiq-h2, #marquee [data-i18n="marquee.title"], #contact .crimzon-body');
     targets.forEach((el) => {
       if (el.dataset.wordWrapped) return;

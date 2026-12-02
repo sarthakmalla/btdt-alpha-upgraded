@@ -2152,7 +2152,7 @@
                 <div class="flex flex-col gap-2.5">
                     <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8c8587] mb-1">Community</p>
                     <button onclick="openModal('joinMentorModal')" class="text-[13.5px] text-[#d8d2d3] hover:text-white text-left transition-colors cursor-pointer">Join as a Mentor</button>
-                    <button onclick="BTDT_I18N.openModal()" class="text-[13.5px] text-[#d8d2d3] hover:text-white text-left transition-colors cursor-pointer">Languages (100+)</button>
+                    <button onclick="BTDT_I18N.openModal()" class="text-[13.5px] text-[#d8d2d3] hover:text-white text-left transition-colors cursor-pointer">Languages</button>
                     <button onclick="openGDPRModal()" class="text-[13.5px] text-[#d8d2d3] hover:text-white text-left transition-colors cursor-pointer">Privacy &amp; GDPR</button>
                 </div>
             </div>
@@ -2347,7 +2347,7 @@
                     </span>
                     <div>
                         <h3 class="text-[14px] font-semibold text-white">Select Language</h3>
-                        <p class="text-[11px] text-[#8c8587]">Human-verified phrasing for top languages + 100+ global translations</p>
+                        <p class="text-[11px] text-[#8c8587]">Instant pre-generated offline translations</p>
                     </div>
                 </div>
                 <button onclick="BTDT_I18N.closeModal()" class="text-white/60 hover:text-white p-1" title="Close"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -2355,7 +2355,7 @@
             <div class="p-4 border-b border-white/10 bg-[#141213]">
                 <div class="relative">
                     <svg class="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
-                    <input id="btdtLangSearch" oninput="BTDT_I18N.filterLanguages(this.value)" type="text" placeholder="Search 100+ languages (e.g. Ukrainian, German, Spanish, Hindi, Arabic)..." class="w-full pl-10 pr-4 py-2.5 rounded-[8px] border border-white/10 bg-[#0f0e0f] text-[13px] text-white placeholder:text-white/35 focus:outline-none focus:border-crimzon">
+                    <input id="btdtLangSearch" oninput="BTDT_I18N.filterLanguages(this.value)" type="text" placeholder="Search languages (e.g. Spanish, French, German, Hindi, Ukrainian)..." class="w-full pl-10 pr-4 py-2.5 rounded-[8px] border border-white/10 bg-[#0f0e0f] text-[13px] text-white placeholder:text-white/35 focus:outline-none focus:border-crimzon">
                 </div>
             </div>
             <div class="p-6 overflow-y-auto space-y-3">
@@ -2364,14 +2364,14 @@
             </div>
             <div class="px-6 py-3 border-t border-white/10 bg-[#0f0e0f] flex items-center justify-between font-mono text-[10.5px] text-[#8c8587]">
                 <span>BTDT Native Language Gateway</span>
-                <span>Instant in-page translation</span>
+                <span>Instant static translation</span>
             </div>
         </div>
     </div>
 
-    <script src="./translations.js?v=20261201_29"></script>
+    <script src="./translations.js?v=20261202_5"></script>
     <script src="./peers-data.js?v=20261130_altiq"></script>
-    <script src="./app-logic.js?v=20261201_22"></script>
+    <script src="./app-logic.js?v=20261202_1"></script>
     <style id="btdtDynamicFontStyle">
         .altiq-h1, .altiq-h2, .altiq-h3, .altiq-h3-lg, .font-display, h1, h2, h3 { font-weight: 400 !important; }
     </style>

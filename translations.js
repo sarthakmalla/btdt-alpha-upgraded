@@ -802,7 +802,8 @@ const BTDT_I18N = {
   renderLanguageList() {
     const allGrid = document.getElementById('btdtAllLangGrid');
     if (allGrid) {
-      const sorted = [...BTDT_ALL_LANGUAGES].sort((a, b) => {
+      const supported = new Set(['en', 'es', 'fr', 'de', 'hi', 'uk', 'zh', 'it', 'pl']);
+      const sorted = BTDT_ALL_LANGUAGES.filter(l => supported.has(l.code)).sort((a, b) => {
         if (a.code === 'en') return -1;
         if (b.code === 'en') return 1;
         return a.name.localeCompare(b.name);
@@ -1005,71 +1006,46 @@ const BTDT_PAGE_PHRASES = {
 };
 
 BTDT_I18N.translateWholePage = async function (langCode) {
-  const dict = BTDT_PAGE_PHRASES[langCode] || {};
-  const cacheKey = `btdt_gtx_v2_${langCode}`;
-  let gtxCache = {};
-  try { gtxCache = JSON.parse(localStorage.getItem(cacheKey) || '{}'); } catch (e) {}
+  const manualDict = BTDT_PAGE_PHRASES[langCode] || {};
+  if (!window._btdtStaticDict && langCode !== 'en') {
+    try {
+      const res = await fetch('./translations-static.json?v=20261202_4');
+      if (res.ok) window._btdtStaticDict = await res.json();
+    } catch (e) {}
+  }
+  const staticDict = (window._btdtStaticDict && window._btdtStaticDict[langCode]) || {};
+  const dict = Object.assign({}, staticDict, manualDict);
 
-  // Walk all visible text nodes across header, main, footer, and sections
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const p = node.parentElement;
       if (!p) return NodeFilter.FILTER_REJECT;
       const tag = p.tagName;
-      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
-      if (p.closest('.notranslate, #btdtLangModal, #campusMarqueeTrack, svg')) return NodeFilter.FILTER_REJECT;
-      const txt = node.nodeValue.replace(/\s+/g, ' ').trim();
-      if (!txt || txt.length < 2 || /^[0-9€$£%+\-.,·→↓✕✓•:|]+$/.test(txt)) return NodeFilter.FILTER_REJECT;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA' || tag === 'CODE' || tag === 'PRE') return NodeFilter.FILTER_REJECT;
+      if (p.closest('.notranslate, [data-i18n-ignore], #btdtLangModal, #btdtLangCornerWidget, #campusMarqueeTrack, svg, .rv-word')) return NodeFilter.FILTER_REJECT;
+      const raw = node.nodeValue;
+      if (!raw || raw.trim().length < 2) return NodeFilter.FILTER_REJECT;
+      if (/^[\d\s.,+%€$₹\/:-]+$/.test(raw.trim())) return NodeFilter.FILTER_REJECT;
+      if (!/[A-Za-zÀ-ÿЀ-ӿऀ-ॿ一-鿿]/.test(raw)) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
   });
 
   const nodes = [];
-  let n;
-  while ((n = walker.nextNode())) nodes.push(n);
+  while (walker.nextNode()) nodes.push(walker.currentNode);
 
-  const missing = [];
-  const targets = [];
-
-  nodes.forEach((node) => {
-    if (node._btdtOrig === undefined) {
-      node._btdtOrig = node.nodeValue.replace(/\s+/g, ' ').trim();
-    }
-    const orig = node._btdtOrig;
-    if (!orig) return;
+  nodes.forEach(node => {
+    if (!node._btdtOrig) node._btdtOrig = node.nodeValue;
+    const orig = node._btdtOrig.trim().replace(/\s+/g, ' ');
     if (langCode === 'en') {
-      node.nodeValue = orig;
+      if (node._btdtOrig) node.nodeValue = node._btdtOrig;
       return;
     }
-    const mapped = dict[orig] || gtxCache[orig];
-    if (mapped) {
-      node.nodeValue = mapped;
-    } else {
-      targets.push({ node, orig });
-      if (!missing.includes(orig)) missing.push(orig);
+    const tr = dict[orig];
+    if (tr) {
+      const lead = node._btdtOrig.match(/^\s*/)[0];
+      const trail = node._btdtOrig.match(/\s*$/)[0];
+      node.nodeValue = lead + tr + trail;
     }
-  });
-
-  if (langCode === 'en' || missing.length === 0) return;
-
-  // Translate in small, reliable batches of 5 concurrent requests (no delimiter mangling)
-  const batchSize = 5;
-  for (let i = 0; i < missing.length; i += batchSize) {
-    const batch = missing.slice(i, i + batchSize);
-    await Promise.all(batch.map(async (orig) => {
-      try {
-        const u = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(langCode)}&dt=t&q=${encodeURIComponent(orig)}`;
-        const res = await fetch(u);
-        if (!res.ok) return;
-        const r = await res.json();
-        const t = (r && r[0]) ? r[0].map(p => p[0]).join('').trim() : '';
-        if (t) gtxCache[orig] = t;
-      } catch (e) {}
-    }));
-  }
-
-  try { localStorage.setItem(cacheKey, JSON.stringify(gtxCache)); } catch (e) {}
-  targets.forEach(({ node, orig }) => {
-    if (gtxCache[orig]) node.nodeValue = gtxCache[orig];
   });
 };
