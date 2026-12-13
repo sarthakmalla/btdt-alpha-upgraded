@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Verification — BTDT</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --card: #FFFFFF;
+      --border: #EAE5DC;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --subtle: #78716C;
+      --coral: #E84A24;
+      --coral-hover: #D43E1A;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px 32px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .brand {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .badge.ok {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .badge.err {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover { background: var(--coral-hover); }
+
+    .secondary-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--subtle);
+      text-decoration: none;
+    }
+
+    .secondary-link:hover { color: var(--ink); }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .footer a {
+      color: var(--subtle);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img
+      class="logo"
+      src="https://pfyswwiwbzbzkiuignxw.supabase.co/storage/v1/object/public/avatars/email-logo.png"
+      alt="BTDT"
+      width="56"
+      height="56"
+    />
+    <div class="brand">BTDT</div>
+
+    <div id="badge" class="badge ok" aria-hidden="true">&#10003;</div>
+    <h1 id="title">Email Verified</h1>
+    <p id="message">Your BTDT email has been verified. You can now open the BTDT app on your phone and continue.</p>
+
+    <a id="primaryBtn" class="btn" href="https://btdt.study">Go to btdt.study</a>
+    <a id="secondaryLink" class="secondary-link" href="https://btdt.study" style="display:none;">Continue to btdt.study</a>
+  </main>
+
+  <footer class="footer">
+    <strong>BTDT</strong> &middot;
+    <a href="https://btdt.study">btdt.study</a> &middot;
+    <a href="mailto:support@btdt.study">support@btdt.study</a>
+  </footer>
+
+  <script>
+    (function () {
+      function parseParams(raw) {
+        var out = {};
+        if (!raw) return out;
+        var clean = raw.replace(/^[?#]/, "");
+        if (!clean) return out;
+        clean.split("&").forEach(function (pair) {
+          var idx = pair.indexOf("=");
+          if (idx === -1) return;
+          var k = decodeURIComponent(pair.slice(0, idx));
+          var v = decodeURIComponent(pair.slice(idx + 1).replace(/\+/g, " "));
+          out[k] = v;
+        });
+        return out;
+      }
+
+      var query = parseParams(window.location.search);
+      var hash = parseParams(window.location.hash);
+
+      var errorCode = (hash.error_code || query.error_code || "").toLowerCase();
+      var error = (hash.error || query.error || "").toLowerCase();
+      var errorDesc = hash.error_description || query.error_description || "";
+      var type = (hash.type || query.type || "").toLowerCase();
+
+      var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      var schemeHost = type === "recovery" ? "reset-password" : "auth-callback";
+      var deepLink = "btdt://" + schemeHost + window.location.search + window.location.hash;
+
+      var badge = document.getElementById("badge");
+      var title = document.getElementById("title");
+      var message = document.getElementById("message");
+      var primaryBtn = document.getElementById("primaryBtn");
+      var secondaryLink = document.getElementById("secondaryLink");
+
+      var hasError = Boolean(errorCode || error || errorDesc);
+
+      if (hasError) {
+        badge.className = "badge err";
+        badge.innerHTML = "!";
+        title.textContent = "Link Expired or Invalid";
+        if (errorCode === "otp_expired" || error === "access_denied") {
+          message.textContent = "This confirmation link has expired or was already used. Open the BTDT app to request a new confirmation email.";
+        } else {
+          message.textContent = errorDesc || "We couldn't verify this link. Please request a new confirmation email in the BTDT app.";
+        }
+      } else if (type === "recovery") {
+        title.textContent = "Reset Your Password";
+        message.textContent = isIOS
+          ? "Opening the BTDT app so you can choose a new password..."
+          : "Open this password reset link on your iPhone with the BTDT app installed to set a new password.";
+      } else {
+        title.textContent = "Email Verified!";
+        message.textContent = isIOS
+          ? "Opening the BTDT app now... If it doesn't open automatically, tap the button below."
+          : "Your email is verified! Open the BTDT app on your iPhone and sign in to continue.";
+      }
+
+      if (isIOS) {
+        primaryBtn.textContent = "Open BTDT App";
+        primaryBtn.href = deepLink;
+        secondaryLink.style.display = "inline-block";
+        // Immediately hand off to the iOS app
+        window.location.href = deepLink;
+      } else {
+        primaryBtn.textContent = "Go to btdt.study";
+        primaryBtn.href = "https://btdt.study";
+      }
+    })();
+  </script>
+</body>
+</html>
